@@ -452,7 +452,14 @@ html[data-theme="dark"] .hm-card{
   --hm-hot:#FF9B7A;
 }
 .hm-card.hm-flash{outline:2px solid var(--accent);outline-offset:2px}
-.hm-head{margin-bottom:8px}
+.hm-head{margin-bottom:8px;gap:5px}
+.hm-head h3{margin-right:auto}
+.hm-save{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px 0 7px;border-radius:999px;flex:none;
+  font-size:9.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  color:var(--accent-ink);background:var(--accent-soft);border:1px solid transparent;transition:all .15s}
+.hm-save svg{width:11px;height:11px;flex:none}
+.hm-save:hover{background:var(--accent);color:var(--accent-on)}
+.hm-save:active{transform:translateY(1px)}
 .hm-modes{display:flex;gap:4px;margin-bottom:8px}
 .hm-mode{flex:1;min-width:0;height:27px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);
   font-size:9.5px;font-weight:800;letter-spacing:-.03em;color:var(--muted);white-space:nowrap;padding:0 3px;transition:all .15s}
@@ -469,11 +476,11 @@ html[data-theme="dark"] .hm-card{
 .hm-tile:hover{transform:translateY(-1.5px);box-shadow:0 5px 12px rgba(25,40,60,.24);z-index:2}
 .hm-tile:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .hm-tile.sel{box-shadow:0 0 0 2px var(--accent),0 6px 14px rgba(25,40,60,.26);z-index:2}
-.hm-name{font-size:9.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;line-height:1.15}
+.hm-name{font-size:9.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:1.15;font-variant-numeric:tabular-nums}
 .hm-val{font-size:16.5px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:1px;white-space:nowrap}
 .hm-val.sm{font-size:13.5px;letter-spacing:-.04em;margin-top:2px}
 .hm-val .u{font-size:.62em;font-weight:800;margin-left:1px;letter-spacing:0}
-.hm-sub{font-size:8.2px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:1px;white-space:nowrap;opacity:.84;letter-spacing:-.02em}
+.hm-sub{font-size:8.2px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:1px;white-space:nowrap;opacity:.86;letter-spacing:-.02em}
 .hm-detail{margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;animation:fadein .2s ease}
 .hm-detail[hidden]{display:none}
 .hm-d-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -591,6 +598,9 @@ html[data-theme="dark"] .hm-card{
   .season-btn .s-tx{max-width:74px;overflow:hidden;text-overflow:ellipsis}
   .kmong-btn{padding:0 7px}
 }
+@media (max-width: 350px){
+  .hm-head .chip{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
@@ -692,7 +702,7 @@ html[data-theme="dark"] .hm-card{
         <div class="meta-row"><span id="briefPeriod">가상 운영일 · 12월 3주차</span><span class="live"><i></i>실시간 업데이트</span></div>
         <div class="kpis" id="kpis"></div>
         <div class="card hm-card" id="heatmapCard">
-          <div class="card-head hm-head"><h3>서울 25구 상권 히트맵</h3><span class="chip tiny">샘플 · 25개 구</span></div>
+          <div class="card-head hm-head"><h3>서울 25구 상권 히트맵</h3><span class="chip tiny">샘플 · 25개 구</span><button type="button" class="hm-save" id="hmSaveBtn" aria-label="히트맵 이미지 저장 (PNG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>이미지 저장 (PNG)</button></div>
           <div class="hm-modes" role="tablist" aria-label="히트맵 지표 선택">
             <button type="button" class="hm-mode on" role="tab" data-hm-mode="foot" aria-selected="true">상권 유동인구 지수</button>
             <button type="button" class="hm-mode" role="tab" data-hm-mode="growth" aria-selected="false">권역 성장률(%)</button>
@@ -798,7 +808,7 @@ html[data-theme="dark"] .hm-card{
           <div class="card-head"><h3>이렇게 써 보세요</h3></div>
           <ol class="steps">
             <li><div><b>방 · 팀원 클릭</b><span>공간이나 팀원을 누르면 카드가 열립니다. 팀원은 학력·핵심 경쟁력·주요 경험·보유 자격증이 담긴 상세 프로필로 열립니다.</span></div></li>
-            <li><div><b>지역 히트맵</b><span>브리핑 탭의 ‘서울 25구 상권 히트맵’에서 유동인구 지수 · 권역 성장률 · 임대료 등급을 바꿔 보고, 구 타일을 눌러 상세 카드를 열어 봅니다. (체험 데모용 샘플 데이터)</span></div></li>
+            <li><div><b>지역 히트맵</b><span>브리핑 탭의 ‘서울 25구 상권 히트맵’에서 유동인구 지수 · 권역 성장률 · 임대료 등급을 바꿔 보고, 구 타일을 눌러 상세 카드를 열어 봅니다. 헤더의 <b>이미지 저장 (PNG)</b> 버튼으로 현재 히트맵을 SNS용 고해상도 PNG로 바로 저장할 수 있어요. (체험 데모용 샘플 데이터)</span></div></li>
             <li><div><b>결재함에서 선택</b><span>부서 제안의 A·B·C안 중 하나를 고르고 승인하거나 보류합니다.</span></div></li>
             <li><div><b>회의 소집</b><span>팀원 9명이 회의실로 모여 안건을 논의하고 회의록을 남깁니다.</span></div></li>
             <li><div><b>배속 · 일시정지 · 시즌 · 다크</b><span>오피스 움직임의 속도, 겨울 시즌 연출, 화면 테마를 바꿔 봅니다. 드래그로 이동, 휠/핀치로 줌.</span></div></li>
@@ -4043,7 +4053,7 @@ var VO = window.VO || {};
   function hmPp(v, digits) { return hmArrow(v) + Math.abs(v).toFixed(digits) + '%p'; }
   var HM_VIEWS = {
     foot: {
-      label: '상권 유동인구 지수', unit: '',
+      label: '상권 유동인구 지수', pill: '상권 유동인구 지수', unit: '',
       val: function (d) { return String(d.foot); },
       delta: function (d) { return d.footD; },
       deltaText: function (d) { return hmPct(d.footD, 1); },
@@ -4056,7 +4066,7 @@ var VO = window.VO || {};
       rise: function (d) { return '전년 대비 ' + Math.abs(d.footD).toFixed(1) + '%'; }
     },
     growth: {
-      label: '권역 성장률', unit: '%',
+      label: '권역 성장률', pill: '권역 성장률(%)', unit: '%',
       val: function (d) { return d.growth.toFixed(1); },
       delta: function (d) { return d.growthD; },
       deltaText: function (d) { return hmPp(d.growthD, 1); },
@@ -4069,7 +4079,7 @@ var VO = window.VO || {};
       rise: function (d) { return '전분기 대비 ' + (d.growthD >= 0 ? '+' : '') + d.growthD.toFixed(1) + '%p'; }
     },
     rent: {
-      label: '임대료 등급', unit: '',
+      label: '임대료 등급', pill: '임대료 등급(S~C)', unit: '',
       val: function (d) { return d.grade; },
       delta: function (d) { return d.rentD; },
       deltaText: function (d) { return hmPct(d.rentD, 1); },
@@ -4096,7 +4106,7 @@ var VO = window.VO || {};
       return '<span class="hm-leg-row"><i class="lv' + (i + 1) + '"></i>' + t + '</span>';
     }).join('');
   }
-  function hmSummaryHTML(v) {
+  function hmStats(v) {
     var arr = V.HEATMAP;
     var top = arr[0], low = arr[0], rise = arr[0];
     arr.forEach(function (d) {
@@ -4108,7 +4118,10 @@ var VO = window.VO || {};
       { lab: '최고', d: top, txt: v.top(top) },
       { lab: '최저', d: low, txt: v.low(low) },
       { lab: '상승률 1위', d: rise, txt: v.rise(rise) }
-    ].map(function (o) {
+    ];
+  }
+  function hmSummaryHTML(v) {
+    return hmStats(v).map(function (o) {
       return '<button type="button" class="hm-sum-item" data-gu="' + o.d.id + '"><span class="hm-sum-lab">' + o.lab + ' <b>' + o.d.name + '</b></span><span class="hm-sum-val">' + o.txt + '</span></button>';
     }).join('');
   }
@@ -4161,6 +4174,189 @@ var VO = window.VO || {};
       var dt = $('#hmDetail');
       if (dt && dt.scrollIntoView) { try { dt.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { dt.scrollIntoView(false); } }
     }
+  }
+
+  /* ---- heatmap → PNG (Canvas 2D, client-side, 2× crisp, no external libs) ---- */
+  var HM_FF = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  function hmRR(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function hmFitFont(g, str, maxW, weight, size, floor) {
+    var s = size;
+    g.font = weight + ' ' + s + 'px ' + HM_FF;
+    while (s > (floor || 9) && g.measureText(str).width > maxW) {
+      s -= 0.5;
+      g.font = weight + ' ' + s + 'px ' + HM_FF;
+    }
+    return s;
+  }
+  function hmBuildCanvas() {
+    var card = $('#heatmapCard');
+    var v = HM_VIEWS[HM.mode];
+    var cs = getComputedStyle(card);
+    var css = function (n, fb) { var x = cs.getPropertyValue(n).trim(); return x || fb; };
+    var C = {
+      bg: css('--surface', '#FFFFFF'), bg2: css('--surface-2', '#F4EFE5'),
+      ink: css('--ink', '#2B2622'), ink2: css('--ink-2', '#514A3F'),
+      muted: css('--muted', '#857C6E'), faint: css('--faint', '#A99F8F'),
+      line2: css('--line-2', 'rgba(80,62,40,.22)'),
+      accent: css('--accent', '#C24E28'), accentOn: css('--accent-on', '#FFFFFF'),
+      hot: css('--hm-hot', '#C24E28'),
+      lv: [css('--hm-1', '#E9EEF3'), css('--hm-2', '#D2DDE7'), css('--hm-3', '#B2C6D6'), css('--hm-4', '#88A5BC'), css('--hm-5', '#152A42')],
+      lvi: [css('--hm-1i', '#3B4A57'), css('--hm-2i', '#2C3E4F'), css('--hm-3i', '#1E3143'), css('--hm-4i', '#11212F'), css('--hm-5i', '#F2F7FB')]
+    };
+    var F = function (w, s) { return w + ' ' + s + 'px ' + HM_FF; };
+    var W = 720, P = 34, S = 2;
+    var gap = 8, tw = (W - P * 2 - gap * 5) / 6, th = Math.round(tw * 0.9);
+    var gridTop = P + 84;
+    var gridH = th * 6 + gap * 5;
+    var gridBottom = gridTop + gridH;
+    var sel = HM.sel ? hmByGu(HM.sel) : null;
+    var detH = 90;
+    var footTop = gridBottom + (sel ? detH + 14 + 24 : 24);
+    var footH = 142;
+    var ny = footTop + footH + 26;          /* bottom note / watermark baseline */
+    var H = ny + 30;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W * S; canvas.height = H * S;
+    var g = canvas.getContext('2d');
+    g.scale(S, S);
+    g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+
+    /* header: title · subtitle · active metric pill */
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.ink; g.font = F(800, 32);
+    g.fillText('서울 25구 상권 히트맵', P, P + 32);
+    g.fillStyle = C.muted; g.font = F(600, 14.5);
+    g.fillText('노바 리서치 오피스 · 체험 데모용 샘플 데이터', P, P + 60);
+    g.font = F(800, 15);
+    var pw = Math.ceil(g.measureText(v.pill).width) + 34, ph = 36;
+    var px = W - P - pw, py = P + 2;
+    hmRR(g, px, py, pw, ph, ph / 2); g.fillStyle = C.accent; g.fill();
+    g.fillStyle = C.accentOn; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(v.pill, px + pw / 2, py + ph / 2 + 1);
+
+    /* 25-gu tile grid — same palette / numbers / % as the live card */
+    V.HEATMAP.forEach(function (d) {
+      var lv = v.level(d);
+      var x = P + (d.col - 1) * (tw + gap), y = gridTop + (d.row - 1) * (th + gap);
+      hmRR(g, x, y, tw, th, 15); g.fillStyle = C.lv[lv - 1]; g.fill();
+      var ink = C.lvi[lv - 1], cx = x + tw / 2, cy = y + th / 2;
+      g.textAlign = 'center';
+      g.fillStyle = ink; g.font = F(700, 16.5); g.textBaseline = 'middle';
+      g.fillText(d.name, cx, cy - 25);
+      var val = v.val(d), unit = v.unit;
+      var vs = val.length > 3 ? 25 : 30;
+      if (unit) {
+        g.font = F(800, vs); var vw = g.measureText(val).width;
+        g.font = F(800, 18.5); var uw = g.measureText(unit).width;
+        var total = vw + 2 + uw;
+        g.textAlign = 'left'; g.font = F(800, vs);
+        g.fillText(val, cx - total / 2, cy + 2);
+        g.font = F(800, 18.5);
+        g.fillText(unit, cx - total / 2 + vw + 2, cy + 4);
+        g.textAlign = 'center';
+      } else {
+        g.font = F(800, vs);
+        g.fillText(val, cx, cy + 2);
+      }
+      g.font = F(600, 13.5); g.globalAlpha = 0.86;
+      g.fillText(v.deltaText(d), cx, cy + 29);
+      g.globalAlpha = 1;
+      if (HM.sel === d.id) {
+        hmRR(g, x - 2.5, y - 2.5, tw + 5, th + 5, 17.5);
+        g.strokeStyle = C.accent; g.lineWidth = 4; g.stroke();
+      }
+    });
+
+    /* optional selected-gu detail strip */
+    if (sel) {
+      var dy = gridBottom + 14;
+      hmRR(g, P, dy, W - P * 2, detH, 14); g.fillStyle = C.bg2; g.fill();
+      hmRR(g, P, dy, W - P * 2, detH, 14); g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.ink; g.font = F(800, 20);
+      g.fillText(sel.name + '구', P + 18, dy + 30);
+      var nw = g.measureText(sel.name + '구').width;
+      g.font = F(700, 13.5); g.fillStyle = C.hot;
+      g.fillText('임대료 ' + sel.grade + '등급', P + 18 + nw + 10, dy + 29);
+      var line2 = '유동인구 지수 ' + sel.foot + ' (' + hmPct(sel.footD, 1) + ') · 권역 성장률 ' + sel.growth.toFixed(1) + '% (' + hmPp(sel.growthD, 1) + ') · 임대료 등급 ' + sel.grade + '등급 (' + hmPct(sel.rentD, 1) + ')';
+      hmFitFont(g, line2, W - P * 2 - 36, 600, 13.5, 10);
+      g.fillStyle = C.ink2; g.fillText(line2, P + 18, dy + 55);
+      hmFitFont(g, '“' + sel.insight + '”', W - P * 2 - 36, 600, 13.5, 10);
+      g.fillStyle = C.ink2; g.fillText('“' + sel.insight + '”', P + 18, dy + 76);
+    }
+
+    /* legend (bottom-left) */
+    var fy = footTop, lx = P, sx = P + 286;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.ink; g.font = F(800, 15);
+    g.fillText(v.legendTitle, lx, fy + 13);
+    for (var i = 0; i < 5; i++) {
+      var sy = fy + 26 + i * 24;
+      hmRR(g, lx, sy, 18, 18, 4); g.fillStyle = C.lv[i]; g.fill();
+      g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+      g.fillStyle = C.ink2; g.font = F(600, 14); g.textBaseline = 'middle';
+      g.fillText(v.legend[i], lx + 26, sy + 9.5);
+    }
+    /* 3-line summary (bottom-right) */
+    hmStats(v).forEach(function (o, idx) {
+      var ty = fy + idx * 46;
+      g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+      g.fillStyle = C.hot; g.font = F(800, 18);
+      g.fillText(o.lab + ' ' + o.d.name, sx, ty + 16);
+      hmFitFont(g, o.txt, W - P - sx, 600, 13.5, 10);
+      g.fillStyle = C.ink2; g.fillText(o.txt, sx, ty + 35);
+    });
+
+    /* source note + watermark */
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    g.fillStyle = C.muted; g.font = F(700, 12);
+    g.fillText('※ 체험 데모용 샘플 데이터 · 실제 상권 통계·임대료 시세가 아닙니다.', P, ny);
+    g.fillStyle = C.faint; g.font = F(700, 12.5); g.textAlign = 'right';
+    g.fillText('Made by 로켓 오피스', W - P, ny);
+    g.textAlign = 'left';
+    return canvas;
+  }
+  function hmEnsureFonts(cb) {
+    /* guarantee Pretendard 600/700/800 are loaded before drawing text to canvas */
+    try {
+      if (!document.fonts || !document.fonts.load) { cb(); return; }
+      Promise.all([
+        document.fonts.load('600 14px Pretendard', '서울 상권 0123456789'),
+        document.fonts.load('700 14px Pretendard', '서울 상권 0123456789'),
+        document.fonts.load('800 30px Pretendard', '서울 상권 0123456789')
+      ]).then(function () { return document.fonts.ready; }).then(function () { cb(); }, function () { cb(); });
+    } catch (e) { cb(); }
+  }
+  function hmDownload() {
+    var name = 'rocket-office-heatmap-' + HM.mode + '.png';
+    hmEnsureFonts(function () {
+      try {
+        var canvas = hmBuildCanvas();
+        var save = function (url, revoke) {
+          var a = document.createElement('a');
+          a.href = url; a.download = name; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); if (revoke) URL.revokeObjectURL(url); }, 1500);
+        };
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (blob) save(URL.createObjectURL(blob), true);
+            else save(canvas.toDataURL('image/png'), false);
+          }, 'image/png');
+        } else save(canvas.toDataURL('image/png'), false);
+        toast('히트맵 이미지를 PNG로 저장했어요 · ' + name);
+      } catch (e) { toast('이미지 저장을 지원하지 않는 브라우저예요'); }
+    });
   }
 
   /* ================= THEME / SEASON / CONTROLS ================= */
@@ -4376,6 +4572,8 @@ var VO = window.VO || {};
       setTimeout(function () { c.classList.remove('hm-flash'); }, 1500);
     }, 140);
   });
+  var hmSaveBtn = $('#hmSaveBtn');
+  if (hmSaveBtn) hmSaveBtn.addEventListener('click', function (e) { e.stopPropagation(); hmDownload(); });
 
   /* modal */
   modal.addEventListener('click', function (e) {
