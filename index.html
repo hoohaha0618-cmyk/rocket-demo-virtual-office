@@ -433,6 +433,87 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
 .rc-go{flex:none;color:var(--faint);font-weight:800;font-size:13px}
 .rc:hover .rc-go{color:var(--dc)}
 
+/* ============ regional heatmap (서울 25구 tile grid · sample) ============ */
+.hm-card{
+  padding:11px 11px 11px;
+  --hm-1:#E9EEF3; --hm-1i:#3B4A57;
+  --hm-2:#D2DDE7; --hm-2i:#2C3E4F;
+  --hm-3:#B2C6D6; --hm-3i:#1E3143;
+  --hm-4:#88A5BC; --hm-4i:#11212F;
+  --hm-5:#152A42; --hm-5i:#F2F7FB;
+  --hm-hot:#C24E28;
+}
+html[data-theme="dark"] .hm-card{
+  --hm-1:#202C3A; --hm-1i:#8FA4B8;
+  --hm-2:#2A3D51; --hm-2i:#BCD0E0;
+  --hm-3:#3B5872; --hm-3i:#DDEAF4;
+  --hm-4:#5C82A2; --hm-4i:#F4F9FC;
+  --hm-5:#A9C9E0; --hm-5i:#0C1A28;
+  --hm-hot:#FF9B7A;
+}
+.hm-card.hm-flash{outline:2px solid var(--accent);outline-offset:2px}
+.hm-head{margin-bottom:8px}
+.hm-modes{display:flex;gap:4px;margin-bottom:8px}
+.hm-mode{flex:1;min-width:0;height:27px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);
+  font-size:9.5px;font-weight:800;letter-spacing:-.03em;color:var(--muted);white-space:nowrap;padding:0 3px;transition:all .15s}
+.hm-mode:hover{color:var(--ink);border-color:var(--accent)}
+.hm-mode.on{background:var(--accent);color:var(--accent-on);border-color:transparent;box-shadow:0 3px 10px var(--accent-soft)}
+.hm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.hm-tile{position:relative;aspect-ratio:1/.9;min-width:0;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 1px 3px;line-height:1;
+  transition:transform .15s,box-shadow .15s;box-shadow:0 1px 1px rgba(30,40,55,.07)}
+.hm-tile.lv1{background:var(--hm-1);color:var(--hm-1i)}
+.hm-tile.lv2{background:var(--hm-2);color:var(--hm-2i)}
+.hm-tile.lv3{background:var(--hm-3);color:var(--hm-3i)}
+.hm-tile.lv4{background:var(--hm-4);color:var(--hm-4i)}
+.hm-tile.lv5{background:var(--hm-5);color:var(--hm-5i)}
+.hm-tile:hover{transform:translateY(-1.5px);box-shadow:0 5px 12px rgba(25,40,60,.24);z-index:2}
+.hm-tile:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hm-tile.sel{box-shadow:0 0 0 2px var(--accent),0 6px 14px rgba(25,40,60,.26);z-index:2}
+.hm-name{font-size:9.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;line-height:1.15}
+.hm-val{font-size:16.5px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:1px;white-space:nowrap}
+.hm-val.sm{font-size:13.5px;letter-spacing:-.04em;margin-top:2px}
+.hm-val .u{font-size:.62em;font-weight:800;margin-left:1px;letter-spacing:0}
+.hm-sub{font-size:8.2px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:1px;white-space:nowrap;opacity:.84;letter-spacing:-.02em}
+.hm-detail{margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;animation:fadein .2s ease}
+.hm-detail[hidden]{display:none}
+.hm-d-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-d-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.hm-d-sub{font-size:9.5px;font-weight:600;color:var(--muted)}
+.hm-d-grade{margin-left:auto;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.35}
+.hm-d-grade.lv1{background:var(--hm-1);color:var(--hm-1i)}
+.hm-d-grade.lv2{background:var(--hm-2);color:var(--hm-2i)}
+.hm-d-grade.lv3{background:var(--hm-3);color:var(--hm-3i)}
+.hm-d-grade.lv4{background:var(--hm-4);color:var(--hm-4i)}
+.hm-d-grade.lv5{background:var(--hm-5);color:var(--hm-5i)}
+.hm-d-x{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:10px;font-weight:700}
+.hm-d-x:hover{background:var(--accent);color:var(--accent-on);border-color:transparent}
+.hm-d-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.hm-d-stat{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px 7px 6px;min-width:0}
+.hm-d-stat.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.hm-d-stat span{display:block;font-size:8.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-d-stat b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.3}
+.hm-d-stat em{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-d-ins{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-2);font-weight:600}
+.hm-d-ins b{display:block;color:var(--hm-hot);font-weight:800;margin-bottom:1px}
+.hm-foot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5px 12px;align-items:start;margin-top:10px}
+.hm-legend{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hm-leg-t{font-size:9px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin-bottom:1px;white-space:nowrap}
+.hm-leg-row{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:600;color:var(--ink-2);white-space:nowrap;line-height:1.2}
+.hm-leg-row i{width:11px;height:11px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(40,60,80,.12)}
+.hm-leg-row i.lv1{background:var(--hm-1)}
+.hm-leg-row i.lv2{background:var(--hm-2)}
+.hm-leg-row i.lv3{background:var(--hm-3)}
+.hm-leg-row i.lv4{background:var(--hm-4)}
+.hm-leg-row i.lv5{background:var(--hm-5)}
+.hm-summary{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hm-sum-item{display:flex;flex-direction:column;gap:1px;text-align:left;width:100%;min-width:0}
+.hm-sum-item:hover .hm-sum-lab b{text-decoration:underline}
+.hm-sum-lab{font-size:10.5px;font-weight:800;color:var(--hm-hot);letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.hm-sum-lab b{font-weight:800}
+.hm-sum-val{font-size:9.5px;font-weight:600;color:var(--ink-2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-note{display:flex;justify-content:space-between;gap:8px;margin:9px 0 0;font-size:9px;font-weight:700;color:var(--faint);line-height:1.3}
+.hm-note span:first-child{color:var(--muted)}
+
 /* ============ toast ============ */
 .toast{position:fixed;left:50%;bottom:86px;z-index:120;transform:translate(-50%,10px);opacity:0;pointer-events:none;
   padding:9px 16px;border-radius:999px;background:#2B2622;color:#FFF3E0;font-size:12px;font-weight:700;
@@ -610,6 +691,21 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
         </div>
         <div class="meta-row"><span id="briefPeriod">가상 운영일 · 12월 3주차</span><span class="live"><i></i>실시간 업데이트</span></div>
         <div class="kpis" id="kpis"></div>
+        <div class="card hm-card" id="heatmapCard">
+          <div class="card-head hm-head"><h3>서울 25구 상권 히트맵</h3><span class="chip tiny">샘플 · 25개 구</span></div>
+          <div class="hm-modes" role="tablist" aria-label="히트맵 지표 선택">
+            <button type="button" class="hm-mode on" role="tab" data-hm-mode="foot" aria-selected="true">상권 유동인구 지수</button>
+            <button type="button" class="hm-mode" role="tab" data-hm-mode="growth" aria-selected="false">권역 성장률(%)</button>
+            <button type="button" class="hm-mode" role="tab" data-hm-mode="rent" aria-selected="false">임대료 등급(S~C)</button>
+          </div>
+          <div class="hm-grid" id="hmGrid" role="group" aria-label="서울 25구 상권 히트맵 — 구 타일을 눌러 상세 보기"></div>
+          <div class="hm-detail" id="hmDetail" hidden></div>
+          <div class="hm-foot">
+            <div class="hm-legend" id="hmLegend" aria-label="5단계 범례"></div>
+            <div class="hm-summary" id="hmSummary" aria-live="polite"></div>
+          </div>
+          <p class="hm-note"><span>※ 체험 데모용 샘플 데이터</span><span>구 타일을 누르면 상세 카드</span></p>
+        </div>
         <div class="card">
           <div class="card-head"><h3>최근 14일 방문자 추이</h3><span class="chip tiny">샘플 · 단위 명</span></div>
           <div id="trendChart"></div>
@@ -702,10 +798,12 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
           <div class="card-head"><h3>이렇게 써 보세요</h3></div>
           <ol class="steps">
             <li><div><b>방 · 팀원 클릭</b><span>공간이나 팀원을 누르면 카드가 열립니다. 팀원은 학력·핵심 경쟁력·주요 경험·보유 자격증이 담긴 상세 프로필로 열립니다.</span></div></li>
+            <li><div><b>지역 히트맵</b><span>브리핑 탭의 ‘서울 25구 상권 히트맵’에서 유동인구 지수 · 권역 성장률 · 임대료 등급을 바꿔 보고, 구 타일을 눌러 상세 카드를 열어 봅니다. (체험 데모용 샘플 데이터)</span></div></li>
             <li><div><b>결재함에서 선택</b><span>부서 제안의 A·B·C안 중 하나를 고르고 승인하거나 보류합니다.</span></div></li>
             <li><div><b>회의 소집</b><span>팀원 9명이 회의실로 모여 안건을 논의하고 회의록을 남깁니다.</span></div></li>
             <li><div><b>배속 · 일시정지 · 시즌 · 다크</b><span>오피스 움직임의 속도, 겨울 시즌 연출, 화면 테마를 바꿔 봅니다. 드래그로 이동, 휠/핀치로 줌.</span></div></li>
           </ol>
+          <button type="button" class="btn ghost wide" id="heatmapBtn" style="margin-top:8px">서울 25구 히트맵 보기 →</button>
         </div>
         <div class="card">
           <div class="card-head"><h3>팀 소개</h3><span class="chip tiny">가상 인물 9명 · 샘플 프로필</span></div>
@@ -989,6 +1087,37 @@ var VO = window.VO || {};
     { id: 'sua',     text: '티저 문구 세 안은 오늘 안으로 결재함에 정리해 둘게요.' },
     { id: 'sera',    text: '좋아요. 세 안건 모두 A·B·C안으로 정리해 대표님 결재를 받겠습니다.' },
     { id: 'daon',    text: '회의록 정리 완료! 결재함에 3건 모두 올려 두었습니다.' }
+  ];
+
+  /* ---------------- regional heatmap (서울 25구 · 체험 데모용 샘플 데이터) ---------------- */
+  /* col/row = simplified Seoul geography on a 6×6 tile grid (west→east, north→south).
+     Every figure is a fictional demo sample for the NOVA showcase — not real market statistics. */
+  VO.HEATMAP = [
+    { id: 'eunpyeong',    name: '은평',   col: 2, row: 1, foot: 80,  footD: 0.9,  growth: 1.2,  growthD: 0.3,  grade: 'B',  rentIdx: 64, rentD: 0.3,  insight: '신축 주거 배후가 늘며 저녁 유동이 조금씩 커지고 있어요' },
+    { id: 'gangbuk',      name: '강북',   col: 3, row: 1, foot: 74,  footD: -0.8, growth: -0.4, growthD: -0.2, grade: 'C',  rentIdx: 58, rentD: -0.8, insight: '주거 중심 상권으로 신규 유입이 적어 완만하게 줄고 있어요' },
+    { id: 'dobong',       name: '도봉',   col: 4, row: 1, foot: 66,  footD: -1.1, growth: -1.1, growthD: -0.3, grade: 'C',  rentIdx: 56, rentD: -0.3, insight: '주거 밀집 대비 상업 시설이 적어 유동인구가 적은 편이에요' },
+    { id: 'nowon',        name: '노원',   col: 5, row: 1, foot: 88,  footD: 1.1,  growth: 1.6,  growthD: 0.2,  grade: 'B',  rentIdx: 68, rentD: 0.8,  insight: '대단지 주거 배후 수요 중심으로 주말 가족 방문이 많아요' },
+    { id: 'seodaemun',    name: '서대문', col: 2, row: 2, foot: 91,  footD: 2.8,  growth: 2.4,  growthD: 0.6,  grade: 'B+', rentIdx: 76, rentD: 1.8,  insight: '대학가·오피스 수요가 섞여 있어 점심 유동이 꾸준해요' },
+    { id: 'jongno',       name: '종로',   col: 3, row: 2, foot: 109, footD: 2.2,  growth: 4.9,  growthD: 0.6,  grade: 'A',  rentIdx: 88, rentD: 3.1,  insight: '직장인·관광 수요가 고르게 섞여 주중 점심 유동이 안정적이에요' },
+    { id: 'seongbuk',     name: '성북',   col: 4, row: 2, foot: 84,  footD: 0.6,  growth: 0.7,  growthD: 0.1,  grade: 'B',  rentIdx: 66, rentD: 0.5,  insight: '대학가·주거지 중심으로 유동은 완만하지만 재방문은 높아요' },
+    { id: 'jungnang',     name: '중랑',   col: 5, row: 2, foot: 78,  footD: -0.5, growth: 0.3,  growthD: -0.1, grade: 'B',  rentIdx: 63, rentD: -0.5, insight: '주거 밀집 상권으로 유동은 완만하고 임대료가 낮은 편이에요' },
+    { id: 'gangseo',      name: '강서',   col: 1, row: 3, foot: 94,  footD: 1.5,  growth: 2.1,  growthD: 0.3,  grade: 'B',  rentIdx: 72, rentD: 1.1,  insight: '주거·업무 혼합 상권으로 평일 저녁 외식 수요가 안정적이에요' },
+    { id: 'mapo',         name: '마포',   col: 2, row: 3, foot: 121, footD: 7.2,  growth: 8.9,  growthD: 2.1,  grade: 'S',  rentIdx: 94, rentD: 4.8,  insight: '홍대·합정 야간 유동이 강하고 신규 임차 수요도 꾸준해요' },
+    { id: 'junggu',       name: '중구',   col: 3, row: 3, foot: 106, footD: 3.0,  growth: 4.1,  growthD: 0.9,  grade: 'A',  rentIdx: 86, rentD: 2.8,  insight: '명동·을지로 오피스 수요로 평일 낮 유동이 꾸준해요' },
+    { id: 'dongdaemun',   name: '동대문', col: 4, row: 3, foot: 96,  footD: 1.2,  growth: 3.2,  growthD: 0.5,  grade: 'B+', rentIdx: 78, rentD: 1.4,  insight: '패션 상권·전통시장 수요가 크지만 시간대별 편차가 있어요' },
+    { id: 'gwangjin',     name: '광진',   col: 5, row: 3, foot: 99,  footD: 4.4,  growth: 5.4,  growthD: 1.3,  grade: 'B+', rentIdx: 77, rentD: 3.6,  insight: '대학가·한강 공원 배후로 저녁과 주말 유동이 빠르게 늘고 있어요' },
+    { id: 'yangcheon',    name: '양천',   col: 1, row: 4, foot: 82,  footD: 0.4,  growth: 0.9,  growthD: 0.1,  grade: 'B',  rentIdx: 67, rentD: 0.4,  insight: '주거 중심 상권으로 저녁·주말 외식 수요 위주예요' },
+    { id: 'yeongdeungpo', name: '영등포', col: 2, row: 4, foot: 101, footD: 1.9,  growth: 2.8,  growthD: 0.4,  grade: 'B+', rentIdx: 79, rentD: 2.2,  insight: '오피스·쇼핑센터 수요로 평일 점심과 주말 저녁이 모두 있어요' },
+    { id: 'yongsan',      name: '용산',   col: 3, row: 4, foot: 112, footD: 5.5,  growth: 6.2,  growthD: 1.5,  grade: 'A',  rentIdx: 90, rentD: 4.2,  insight: '주말 나들이·문화시설 수요가 많고 평일 저녁 수요도 탄탄해요' },
+    { id: 'seongdong',    name: '성동',   col: 4, row: 4, foot: 118, footD: 9.4,  growth: 8.1,  growthD: 2.7,  grade: 'S',  rentIdx: 91, rentD: 6.1,  insight: '성수 일대 카페·편집숍 유입이 꾸준히 늘어 상승률이 가장 높아요' },
+    { id: 'songpa',       name: '송파',   col: 5, row: 4, foot: 103, footD: 3.3,  growth: 3.5,  growthD: 0.8,  grade: 'B+', rentIdx: 82, rentD: 2.9,  insight: '가족 단위 주말 방문과 역세권 유동이 강한 편이에요' },
+    { id: 'gangdong',     name: '강동',   col: 6, row: 4, foot: 72,  footD: 2.1,  growth: 1.9,  growthD: 0.5,  grade: 'C',  rentIdx: 61, rentD: 1.6,  insight: '신축 단지 입주로 저녁 유동은 늘었지만 임대료 등급은 낮아요' },
+    { id: 'guro',         name: '구로',   col: 1, row: 5, foot: 76,  footD: 0.2,  growth: 0.1,  growthD: 0.0,  grade: 'C',  rentIdx: 62, rentD: 0.1,  insight: '산업단지·오피스 배후로 평일 점심 수요에 집중돼요' },
+    { id: 'geumcheon',    name: '금천',   col: 2, row: 5, foot: 62,  footD: -1.8, growth: -1.8, growthD: -0.4, grade: 'C',  rentIdx: 54, rentD: -1.2, insight: '산업단지 중심으로 평일 낮 외 유동이 크게 적어요' },
+    { id: 'dongjak',      name: '동작',   col: 3, row: 5, foot: 79,  footD: -0.3, growth: 0.5,  growthD: 0.0,  grade: 'B',  rentIdx: 70, rentD: -0.2, insight: '주거·업무 혼합으로 유동은 평이하지만 주말 수요가 받쳐 줘요' },
+    { id: 'seocho',       name: '서초',   col: 4, row: 5, foot: 104, footD: 2.6,  growth: 3.8,  growthD: 0.7,  grade: 'A',  rentIdx: 84, rentD: 3.4,  insight: '법조·업무 단지 배후 수요로 점심시간 방문이 집중돼요' },
+    { id: 'gangnam',      name: '강남',   col: 5, row: 5, foot: 128, footD: 4.1,  growth: 6.8,  growthD: 1.2,  grade: 'S',  rentIdx: 100, rentD: 5.2, insight: '오피스·상권 밀집으로 평일 점심·저녁 유동이 가장 두터워요' },
+    { id: 'gwanak',       name: '관악',   col: 3, row: 6, foot: 83,  footD: 1.7,  growth: 1.4,  growthD: 0.4,  grade: 'B',  rentIdx: 65, rentD: 1.2,  insight: '대학가 배후 수요가 크고 가격 민감도가 높은 편이에요' }
   ];
 
   VO.TAB_TITLE = { briefing: '오늘의 브리핑', inbox: '결재함', meeting: '회의실', profile: '팀 프로필', guide: '안내' };
@@ -3906,6 +4035,134 @@ var VO = window.VO || {};
     el.innerHTML = V.MEMBERS.map(rosterHTML).join('');
   }
 
+  /* ================= REGION HEATMAP (서울 25구 · 체험 데모용 샘플 데이터) ================= */
+  var HM = { mode: 'foot', sel: null };
+  var HM_GRADE_LV = { 'C': 1, 'B': 2, 'B+': 3, 'A': 4, 'S': 5 };
+  function hmArrow(v) { return v > 0 ? '▲ ' : (v < 0 ? '▼ ' : ''); }
+  function hmPct(v, digits) { return hmArrow(v) + Math.abs(v).toFixed(digits) + '%'; }
+  function hmPp(v, digits) { return hmArrow(v) + Math.abs(v).toFixed(digits) + '%p'; }
+  var HM_VIEWS = {
+    foot: {
+      label: '상권 유동인구 지수', unit: '',
+      val: function (d) { return String(d.foot); },
+      delta: function (d) { return d.footD; },
+      deltaText: function (d) { return hmPct(d.footD, 1); },
+      level: function (d) { return d.foot >= 115 ? 5 : d.foot >= 100 ? 4 : d.foot >= 86 ? 3 : d.foot >= 74 ? 2 : 1; },
+      rank: function (d) { return d.foot; },
+      legendTitle: '유동인구 지수',
+      legend: ['74 미만', '74 – 85', '86 – 99', '100 – 114', '115 이상'],
+      top: function (d) { return '유동인구 지수 ' + d.foot; },
+      low: function (d) { return '유동인구 지수 ' + d.foot; },
+      rise: function (d) { return '전년 대비 ' + Math.abs(d.footD).toFixed(1) + '%'; }
+    },
+    growth: {
+      label: '권역 성장률', unit: '%',
+      val: function (d) { return d.growth.toFixed(1); },
+      delta: function (d) { return d.growthD; },
+      deltaText: function (d) { return hmPp(d.growthD, 1); },
+      level: function (d) { return d.growth >= 6 ? 5 : d.growth >= 4 ? 4 : d.growth >= 2 ? 3 : d.growth >= 0.5 ? 2 : 1; },
+      rank: function (d) { return d.growth; },
+      legendTitle: '권역 성장률 (%)',
+      legend: ['0.5% 미만', '0.5 – 2%', '2 – 4%', '4 – 6%', '6% 이상'],
+      top: function (d) { return '성장률 ' + d.growth.toFixed(1) + '%'; },
+      low: function (d) { return '성장률 ' + d.growth.toFixed(1) + '%'; },
+      rise: function (d) { return '전분기 대비 ' + (d.growthD >= 0 ? '+' : '') + d.growthD.toFixed(1) + '%p'; }
+    },
+    rent: {
+      label: '임대료 등급', unit: '',
+      val: function (d) { return d.grade; },
+      delta: function (d) { return d.rentD; },
+      deltaText: function (d) { return hmPct(d.rentD, 1); },
+      level: function (d) { return HM_GRADE_LV[d.grade] || 1; },
+      rank: function (d) { return d.rentIdx; },
+      legendTitle: '임대료 등급 (S~C)',
+      legend: ['C등급', 'B등급', 'B+등급', 'A등급', 'S등급'],
+      top: function (d) { return '임대료 등급 ' + d.grade + ' · 지수 ' + d.rentIdx; },
+      low: function (d) { return '임대료 등급 ' + d.grade + ' · 지수 ' + d.rentIdx; },
+      rise: function (d) { return '전년 대비 ' + (d.rentD >= 0 ? '+' : '') + d.rentD.toFixed(1) + '%'; }
+    }
+  };
+  function hmByGu(id) { return V.HEATMAP.filter(function (x) { return x.id === id; })[0] || null; }
+
+  function hmTileInner(d, v) {
+    var val = v.val(d);
+    var sm = (v.unit || val.length > 3) ? ' sm' : '';
+    return '<span class="hm-name">' + d.name + '</span>' +
+      '<b class="hm-val' + sm + '">' + val + (v.unit ? '<span class="u">' + v.unit + '</span>' : '') + '</b>' +
+      '<span class="hm-sub ' + (v.delta(d) >= 0 ? 'up' : 'down') + '">' + v.deltaText(d) + '</span>';
+  }
+  function hmLegendHTML(v) {
+    return '<span class="hm-leg-t">' + v.legendTitle + '</span>' + v.legend.map(function (t, i) {
+      return '<span class="hm-leg-row"><i class="lv' + (i + 1) + '"></i>' + t + '</span>';
+    }).join('');
+  }
+  function hmSummaryHTML(v) {
+    var arr = V.HEATMAP;
+    var top = arr[0], low = arr[0], rise = arr[0];
+    arr.forEach(function (d) {
+      if (v.rank(d) > v.rank(top)) top = d;
+      if (v.rank(d) < v.rank(low)) low = d;
+      if (v.delta(d) > v.delta(rise)) rise = d;
+    });
+    return [
+      { lab: '최고', d: top, txt: v.top(top) },
+      { lab: '최저', d: low, txt: v.low(low) },
+      { lab: '상승률 1위', d: rise, txt: v.rise(rise) }
+    ].map(function (o) {
+      return '<button type="button" class="hm-sum-item" data-gu="' + o.d.id + '"><span class="hm-sum-lab">' + o.lab + ' <b>' + o.d.name + '</b></span><span class="hm-sum-val">' + o.txt + '</span></button>';
+    }).join('');
+  }
+  function hmStat(lab, val, chg, up, active) {
+    return '<div class="hm-d-stat' + (active ? ' on' : '') + '"><span>' + lab + '</span><b>' + val + '</b><em class="' + (up ? 'up' : 'down') + '">' + chg + '</em></div>';
+  }
+  function hmDetailHTML(d) {
+    var gl = HM_GRADE_LV[d.grade] || 1;
+    return '<div class="hm-d-top">' +
+        '<span class="hm-d-name">' + d.name + '구</span>' +
+        '<span class="hm-d-sub">서울 25구 · 상권 샘플</span>' +
+        '<span class="hm-d-grade lv' + gl + '">임대료 ' + d.grade + '등급</span>' +
+        '<button type="button" class="hm-d-x" id="hmDetailClose" aria-label="상세 닫기">✕</button>' +
+      '</div>' +
+      '<div class="hm-d-stats">' +
+        hmStat('유동인구 지수', String(d.foot), hmPct(d.footD, 1), d.footD >= 0, HM.mode === 'foot') +
+        hmStat('권역 성장률', d.growth.toFixed(1) + '%', hmPp(d.growthD, 1), d.growthD >= 0, HM.mode === 'growth') +
+        hmStat('임대료 등급', d.grade + '등급', hmPct(d.rentD, 1), d.rentD >= 0, HM.mode === 'rent') +
+      '</div>' +
+      '<p class="hm-d-ins"><b>한 줄 인사이트 · 샘플</b>' + d.insight + '</p>';
+  }
+  function renderHeatDetail() {
+    var el = $('#hmDetail'); if (!el) return;
+    var d = HM.sel ? hmByGu(HM.sel) : null;
+    if (!d) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = hmDetailHTML(d);
+  }
+  function renderHeatmap() {
+    var grid = $('#hmGrid'); if (!grid) return;
+    var v = HM_VIEWS[HM.mode];
+    grid.innerHTML = V.HEATMAP.map(function (d) {
+      var lv = v.level(d), sel = HM.sel === d.id;
+      var aria = d.name + '구 — ' + v.label + ' ' + v.val(d) + v.unit + ', ' + v.deltaText(d);
+      return '<button type="button" class="hm-tile lv' + lv + (sel ? ' sel' : '') + '" data-gu="' + d.id + '" style="grid-column:' + d.col + ';grid-row:' + d.row + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + aria + '">' +
+        hmTileInner(d, v) + '</button>';
+    }).join('');
+    $$('.hm-mode').forEach(function (b) {
+      var on = b.dataset.hmMode === HM.mode;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#hmLegend').innerHTML = hmLegendHTML(v);
+    $('#hmSummary').innerHTML = hmSummaryHTML(v);
+    renderHeatDetail();
+  }
+  function hmSelect(id, scroll) {
+    HM.sel = id;
+    renderHeatmap();
+    if (scroll && HM.sel) {
+      var dt = $('#hmDetail');
+      if (dt && dt.scrollIntoView) { try { dt.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { dt.scrollIntoView(false); } }
+    }
+  }
+
   /* ================= THEME / SEASON / CONTROLS ================= */
   function applyTheme(t, silent) {
     state.theme = t;
@@ -4091,6 +4348,35 @@ var VO = window.VO || {};
     }
   });
 
+  /* heatmap interactions */
+  var hmCard = $('#heatmapCard');
+  if (hmCard) {
+    hmCard.addEventListener('click', function (e) {
+      var mb = e.target.closest('.hm-mode');
+      if (mb) { if (HM.mode !== mb.dataset.hmMode) { HM.mode = mb.dataset.hmMode; renderHeatmap(); } return; }
+      if (e.target.closest('#hmDetailClose')) { HM.sel = null; renderHeatmap(); return; }
+      var tile = e.target.closest('.hm-tile');
+      if (tile) {
+        var id = tile.dataset.gu;
+        if (HM.sel === id) { HM.sel = null; renderHeatmap(); }
+        else hmSelect(id, true);
+        return;
+      }
+      var sum = e.target.closest('.hm-sum-item');
+      if (sum) { hmSelect(sum.dataset.gu, true); return; }
+    });
+  }
+  var hmBtn = $('#heatmapBtn');
+  if (hmBtn) hmBtn.addEventListener('click', function () {
+    openSheetOrTab('briefing');
+    setTimeout(function () {
+      var c = $('#heatmapCard'); if (!c) return;
+      c.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      c.classList.add('hm-flash');
+      setTimeout(function () { c.classList.remove('hm-flash'); }, 1500);
+    }, 140);
+  });
+
   /* modal */
   modal.addEventListener('click', function (e) {
     if (e.target.closest('[data-close]') || e.target.id === 'modalClose') { closeModal(); return; }
@@ -4117,6 +4403,7 @@ var VO = window.VO || {};
   $('#resetBtn').addEventListener('click', function () {
     V.PROPOSALS.forEach(function (p) { state.decisions[p.id] = { choice: null, status: 'pending' }; });
     V.saveState(); renderInbox(); renderApplied();
+    HM.mode = 'foot'; HM.sel = null; renderHeatmap();
     if (M.status !== 'idle') endMeeting(false);
     toast('데모를 처음 상태로 되돌렸어요');
   });
@@ -4164,7 +4451,7 @@ var VO = window.VO || {};
   applySeason(state.season, true);
   renderKpis(); renderTrend(); renderChannels(); renderNotes(); renderReports();
   renderInbox(); renderApplied(); renderAgenda(); renderMeetingLog();
-  renderRoster();
+  renderRoster(); renderHeatmap();
   $('#teamGrid').innerHTML = V.MEMBERS.map(function (m) {
     return '<button type="button" class="tm" data-agent="' + m.id + '" style="--dc:var(--c-' + m.dept + ')"><span class="av"><img src="' + m.photo + '" alt="' + m.name + ' (가상 인물)"></span><b>' + m.name + '</b><span>' + m.tag + '</span></button>';
   }).join('');
