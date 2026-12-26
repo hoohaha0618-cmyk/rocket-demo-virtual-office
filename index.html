@@ -157,8 +157,8 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
 .panel{position:relative;z-index:10;display:flex;flex-direction:column;min-height:0;height:100%;
   background:var(--panel);border-left:1px solid var(--line)}
 .sheet-head{display:none}
-.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);flex:none}
-.tab{flex:1;height:48px;position:relative;font-size:13px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs{display:flex;gap:2px;padding:0 6px;border-bottom:1px solid var(--line);flex:none}
+.tab{flex:1;height:48px;position:relative;font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 .tab.on{color:var(--ink);border-bottom-color:var(--accent)}
 .tab:hover{color:var(--ink)}
 .badge-mini{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;margin-left:3px;border-radius:99px;
@@ -372,6 +372,67 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
 .dc-m-t span{display:block;font-size:11px;color:var(--muted)}
 .dc-m-go{color:var(--faint);font-weight:700}
 
+/* ============ executive profile dossier (modal) ============ */
+.modal-card.pf-wide{width:min(790px,calc(100vw - 26px));padding:18px 18px 16px}
+.pf-bar{display:flex;align-items:center;gap:8px;margin:0 0 11px;padding-right:32px}
+.pf-kicker{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);white-space:nowrap}
+.pf-sample{font-size:9.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pf-grid{display:grid;grid-template-columns:226px minmax(0,1fr);gap:15px;align-items:start}
+.pf-side{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--dc);border-radius:16px;padding:14px 13px 12px;text-align:center;min-width:0}
+.pf-av{display:block;width:98px;height:98px;border-radius:50%;overflow:hidden;margin:0 auto 8px;border:3px solid var(--dc);box-shadow:0 8px 22px rgba(40,30,15,.18);background:var(--surface-2)}
+.pf-av img{width:100%;height:100%;object-fit:cover}
+.pf-name{margin:5px 0 0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.pf-role{margin:1px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pf-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+.pf-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;line-height:1.35;text-align:left}
+.pf-badge.deg{color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2)}
+.pf-badge.yrs{color:var(--accent-ink);background:var(--accent-soft)}
+.pf-badge svg{width:12px;height:12px;flex:none}
+.pf-side .ac-status{margin-top:8px}
+.pf-bio{margin:7px 0 0;font-size:11px;line-height:1.55;color:var(--ink-2);text-align:left;font-weight:500}
+.pf-spec{margin-top:9px;padding:8px 10px;border-radius:11px;background:var(--surface-2);text-align:left}
+.pf-spec span{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--faint);margin-bottom:2px}
+.pf-spec b{display:block;font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.pf-side .ac-task{margin-top:8px;text-align:left}
+.pf-main{min-width:0;display:flex;flex-direction:column;gap:9px}
+.pf-sec{min-width:0}
+.pf-sec h4{margin:0 0 4px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--faint);display:flex;align-items:center;gap:5px}
+.pf-sec h4:before{content:"";width:3px;height:10px;border-radius:2px;background:var(--dc);flex:none}
+.pf-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.pf-list li{position:relative;padding-left:12px;font-size:11.5px;line-height:1.5;color:var(--ink-2);font-weight:500}
+.pf-list li:before{content:"";position:absolute;left:1px;top:6.5px;width:4px;height:4px;border-radius:50%;background:var(--dc);opacity:.8}
+.pf-chips{display:flex;flex-wrap:wrap;gap:4px}
+.pf-chips span{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.35;
+  color:var(--ink);background:color-mix(in srgb,var(--dc) 11%,transparent);border:1px solid color-mix(in srgb,var(--dc) 24%,transparent)}
+.pf-chips.cert span{color:var(--ink-2);background:var(--surface-2);border-color:var(--line-2)}
+.pf-main .ac-quote{margin:0;font-size:11.5px}
+.pf-note{margin:11px 0 9px;font-size:10.5px;line-height:1.5;color:var(--faint);font-weight:600}
+.pf-foot{display:flex;gap:6px}
+
+/* ============ team roster (팀 프로필) ============ */
+.roster{display:flex;flex-direction:column;gap:7px}
+.rc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);transition:all .15s;box-shadow:0 1px 2px rgba(40,30,15,.04)}
+.rc:hover{border-color:var(--dc);box-shadow:0 6px 18px rgba(40,30,15,.09);transform:translateY(-1px)}
+.rc-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;border:2.5px solid var(--dc);box-shadow:0 3px 10px rgba(40,30,15,.14);background:var(--surface-2)}
+.rc-av img{width:100%;height:100%;object-fit:cover}
+.rc-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rc-top{display:flex;align-items:baseline;gap:6px;min-width:0}
+.rc-top b{font-size:13.5px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+.rc-role{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rc-dept{margin-left:auto;flex:none;font-size:9.5px;font-weight:800;color:var(--dc);background:color-mix(in srgb,var(--dc) 13%,transparent);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.rc-pills{display:flex;flex-wrap:wrap;gap:4px}
+.rc-deg,.rc-yrs{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;line-height:1.35}
+.rc-deg{color:var(--ink);background:var(--surface-2);border:1px solid var(--line)}
+.rc-deg svg{width:11px;height:11px;flex:none}
+.rc-yrs{color:var(--accent-ink);background:var(--accent-soft);border-radius:999px}
+.rc-spec{font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.rc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 4px;font-size:10px;color:var(--muted);font-weight:600;line-height:1.4}
+.rc-meta .k{font-size:8.5px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+.rc-meta i{font-style:normal;color:var(--faint)}
+.rc-go{flex:none;color:var(--faint);font-weight:800;font-size:13px}
+.rc:hover .rc-go{color:var(--dc)}
+
 /* ============ toast ============ */
 .toast{position:fixed;left:50%;bottom:86px;z-index:120;transform:translate(-50%,10px);opacity:0;pointer-events:none;
   padding:9px 16px;border-radius:999px;background:#2B2622;color:#FFF3E0;font-size:12px;font-weight:700;
@@ -419,8 +480,15 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
   .sheet-head .grip{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:38px;height:4px;border-radius:99px;background:var(--line-2)}
   #sheetTitle{font-size:13px;font-weight:800}
   #sheetClose{margin-left:auto;width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--ink-2);font-size:11px;font-weight:700}
-  .tabs{padding:0 8px}
+  .tabs{padding:0 4px}
+  .tab{font-size:12px;padding:0 2px}
   .panel-body{padding:12px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+  .modal-card.pf-wide{padding:16px 14px 14px}
+  .pf-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .pf-av{width:84px;height:84px;margin-bottom:6px}
+  .pf-name{font-size:20px}
+  .pf-side{padding:12px 12px 11px}
+  .pf-bio{text-align:center}
   .panel-foot{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--tabh);
     padding-bottom:env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line);
@@ -528,6 +596,7 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
       <button type="button" class="tab on" role="tab" data-tab="briefing" aria-selected="true">브리핑</button>
       <button type="button" class="tab" role="tab" data-tab="inbox" aria-selected="false">결재함 <em class="badge-mini" id="inboxBadge">3</em></button>
       <button type="button" class="tab" role="tab" data-tab="meeting" aria-selected="false">회의실</button>
+      <button type="button" class="tab" role="tab" data-tab="profile" aria-selected="false">팀 프로필</button>
       <button type="button" class="tab" role="tab" data-tab="guide" aria-selected="false">안내</button>
     </div>
 
@@ -605,6 +674,17 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
         </div>
       </section>
 
+      <!-- ══ 팀 프로필 ══ -->
+      <section class="pane" data-pane="profile" role="tabpanel">
+        <div class="pane-head">
+          <div><span class="kicker">TEAM PROFILES</span><h2>팀 프로필</h2></div>
+          <span class="chip sample">가상 샘플 프로필 9명</span>
+        </div>
+        <p class="pane-note">9명 가상 팀원의 <b>학력 · 핵심 경쟁력 · 주요 경험 · 보유 자격증</b> 요약입니다. 카드를 누르면 상세 프로필 카드가 열립니다.</p>
+        <div class="roster" id="rosterList"></div>
+        <p class="pf-note">※ 체험 데모용 가상 프로필(샘플 설정)입니다. 고객사 실제 팀원 정보로 교체 납품됩니다.</p>
+      </section>
+
       <!-- ══ 안내 ══ -->
       <section class="pane" data-pane="guide" role="tabpanel">
         <div class="pane-head">
@@ -621,15 +701,16 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
         <div class="card">
           <div class="card-head"><h3>이렇게 써 보세요</h3></div>
           <ol class="steps">
-            <li><div><b>방 · 팀원 클릭</b><span>전략실·리서치실 등 공간이나 팀원 초상화를 눌러 카드를 열어 봅니다.</span></div></li>
+            <li><div><b>방 · 팀원 클릭</b><span>공간이나 팀원을 누르면 카드가 열립니다. 팀원은 학력·핵심 경쟁력·주요 경험·보유 자격증이 담긴 상세 프로필로 열립니다.</span></div></li>
             <li><div><b>결재함에서 선택</b><span>부서 제안의 A·B·C안 중 하나를 고르고 승인하거나 보류합니다.</span></div></li>
             <li><div><b>회의 소집</b><span>팀원 9명이 회의실로 모여 안건을 논의하고 회의록을 남깁니다.</span></div></li>
             <li><div><b>배속 · 일시정지 · 시즌 · 다크</b><span>오피스 움직임의 속도, 겨울 시즌 연출, 화면 테마를 바꿔 봅니다. 드래그로 이동, 휠/핀치로 줌.</span></div></li>
           </ol>
         </div>
         <div class="card">
-          <div class="card-head"><h3>팀 소개</h3><span class="chip tiny">가상 인물 9명</span></div>
+          <div class="card-head"><h3>팀 소개</h3><span class="chip tiny">가상 인물 9명 · 샘플 프로필</span></div>
           <div class="team-grid" id="teamGrid"></div>
+          <button type="button" class="btn ghost wide" id="teamAllBtn" style="margin-top:8px">9명 전체 프로필 보기 →</button>
         </div>
         <div class="card cta-card">
           <div class="cta-top"><img src="rocket-office-mark-spacex.png" alt=""><div><b>우리 브랜드의 가상 오피스가 궁금하다면</b><span>로켓 오피스 · 가상 오피스형 리서치 보드 (1호 상품)</span></div></div>
@@ -653,6 +734,7 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
   <button type="button" class="tb" data-tab="briefing"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4"/><path d="M9 12h7M9 15.5h5"/></svg></span><span>브리핑</span></button>
   <button type="button" class="tb" data-tab="inbox"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 6.5 5h11L20 13.5V19H4z"/><path d="M4 13.5h4.2l1 2.2h5.6l1-2.2H20"/></svg><em class="tb-badge" id="tabInboxBadge">3</em></span><span>결재함</span></button>
   <button type="button" class="tb" data-tab="meeting"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3"/><path d="M3.6 19c.4-3 2.5-4.6 5.4-4.6s5 1.6 5.4 4.6"/><circle cx="16.6" cy="9.8" r="2.3"/><path d="M15.8 14.5c2.4-.2 4.1 1.2 4.7 3.7"/></svg></span><span>회의실</span></button>
+  <button type="button" class="tb" data-tab="profile"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.6"/><circle cx="9" cy="11" r="2.1"/><path d="M5.9 16.4c.5-1.5 1.7-2.2 3.1-2.2s2.6.7 3.1 2.2"/><path d="M15 10h3.4M15 13.4h3"/></svg></span><span>프로필</span></button>
   <button type="button" class="tb" data-tab="guide"><span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg></span><span>안내</span></button>
 </nav>
 <div class="backdrop" id="backdrop"></div>
@@ -697,7 +779,7 @@ var VO = window.VO || {};
     finance:   { no: '04', en: 'FINANCE',   name: '재무실',  color: '#CE921F', desc: '원가·예산·수익성을 점검합니다.', tasks: ['원가 분석', '예산·손익', '투자 타당성'] },
     lounge:    { no: '05', en: 'LOUNGE',    name: '라운지',  color: '#8065D4', desc: '에스프레소 바와 소파가 있는 휴게·교류 공간입니다.', tasks: ['휴식·교류', '고객 경험 메모', '아이디어 미팅'] },
     meeting:   { no: '06', en: 'MEETING',   name: '회의실',  color: '#5E738C', desc: '전 부서가 모여 안건을 정리합니다.', tasks: ['주간 회의', '안건 정리', '의사결정'] },
-    atrium:    { no: '07', en: 'ATRIUM',    name: '아트리움', color: '#3E86AE', desc: 'NOVA 리서치 타워와 대형 LED 대시보드가 있는 중앙 광장입니다.', tasks: ['리서치 타워', '실시간 대시보드', '부서 간 교류'] },
+    atrium:    { no: '07', en: 'ATRIUM',    name: '아트리움', color: '#3E86AE', desc: '원형 라운드 벤치와 계절 센터피스 트리(겨울 크리스마스트리 · 시즌 오프 올리브나무), 대형 LED 대시보드가 있는 중앙 광장입니다.', tasks: ['라운드 가든', '실시간 대시보드', '부서 간 교류'] },
     ceo:       { no: '08', en: 'CEO DESK',  name: '대표실',  color: '#B4852C', desc: '체험자(대표)의 자리 — 승인한 결재가 이곳으로 보고됩니다.', tasks: ['결재·승인', '브리핑 확인', '회의 소집'] }
   };
 
@@ -730,54 +812,108 @@ var VO = window.VO || {};
     { id: 'sera', name: '윤세라', role: '전략실장', tag: '전략실장', dept: 'strategy', photo: 'portraits/staff_01.jpg',
       status: '업무 중', task: '신메뉴 출시 채널 우선순위 정리', progress: 78, home: [3.5, 4.95],
       bio: '숫자보다 “왜”를 먼저 묻는 전략실장. 회의를 정리하는 걸 잘해요.',
+      years: '12년차', degree: '경영학 박사 (Ph.D.)',
+      education: ['국내 주요 대학원 경영학 박사 — 전략경영 전공 (샘플 설정)', '국내 주요 경영대학원 경영학 석사(MBA) (샘플 설정)'],
+      specialty: '시장 진입 전략 · 출시 우선순위 · 지점 확장 로드맵',
+      edge: ['시장·경쟁 구조 분석', '출시 우선순위 의사결정', '성장 로드맵 설계'],
+      experience: ['전) 글로벌 전략 컨설팅펌 시니어 컨설턴트 — 소비재·리테일 전략 8년', '프랜차이즈 300여 개 점포 상권·출점 전략 총괄', 'F&B 브랜드 신메뉴·신사업 출시 의사결정 자문'],
+      certs: ['경영지도사', 'PMP', '유통관리사 1급'],
       quote: '직영 시범 판매로 검증한 뒤 확장하는 순서가 안정적이에요.',
       outputs: ['출시 채널 비교표', '3개월 로드맵', '주간 회의 안건'],
       lines: ['오늘 안건은 채널 결정부터 볼게요.', '직영 시범 판매가 먼저라는 의견이 많았어요.', '결재가 떨어지면 바로 착수할게요.', '겨울 신메뉴라면 시즌 한정으로 묶어 볼까요?'] },
     { id: 'jian', name: '강지안', role: '트렌드 에디터', tag: '트렌드', dept: 'strategy', photo: 'portraits/staff_02.jpg',
       status: '분석 중', task: '경쟁사 3곳 가격·메뉴·시즌 캠페인 비교', progress: 64, home: [7.5, 5.5],
       bio: '트렌드 매거진 출신. 경쟁사 공시와 리뷰를 꼼꼼히 읽는 관찰자.',
+      years: '7년차', degree: '언론정보학 석사 (M.A.)',
+      education: ['국내 주요 대학원 언론정보학 석사 — 미디어·저널리즘 전공 (샘플 설정)', '국내 4년제 미디어커뮤니케이션 학사 (샘플 설정)'],
+      specialty: '소비 트렌드 리서치 · 경쟁사 모니터링 · 리서치 콘텐츠 에디팅',
+      edge: ['트렌드 신호 포착', '경쟁사·가격 데스크 리서치', '리서치 콘텐츠 에디팅'],
+      experience: ['전) 트렌드·라이프스타일 매거진 에디터 5년', '소비재 브랜드 경쟁사 가격·캠페인 모니터링 프로젝트 수행', '시즌 캠페인 트렌드 리포트 연 20건 이상 발행'],
+      certs: ['사회조사분석사 2급', 'ADsP', 'Google Analytics 4 자격증'],
       quote: '경쟁사 세 곳 모두 신메뉴 가격을 3,800원대로 내렸어요.',
       outputs: ['경쟁사 가격 비교표', '시즌 캠페인 스크랩', '가격 포지션 메모'],
       lines: ['경쟁사 세 곳 가격을 다시 정리했어요.', '신메뉴 가격대는 3,800원이 기준이에요.', '이번 주 트렌드는 ‘겨울 한정’ 키워드예요.', '가격 차별화 포인트를 메모해 둘게요.'] },
     { id: 'hayun', name: '백하윤', role: '리서치팀장', tag: '리서치팀장', dept: 'research', photo: 'portraits/staff_03.jpg',
       status: '분석 중', task: '신메뉴 반응 설문 412명 교차분석', progress: 72, home: [13.2, 5.25],
       bio: '설문 한 줄에도 맥락을 붙이는 리서치팀장.',
+      years: '11년차', degree: '응용통계학 박사 (Ph.D.)',
+      education: ['국내 주요 대학원 응용통계학 박사 — 조사방법론 전공 (샘플 설정)', '국내 주요 대학원 빅데이터·데이터사이언스 석사 (샘플 설정)'],
+      specialty: '설문·표본 설계 · 교차분석 · 리서치 품질 검수',
+      edge: ['설문·표본 설계', '교차분석·통계 검정', '리서치 품질 검수'],
+      experience: ['전) 종합 리서치펌 조사연구 본부 팀장 — 소비재·유통 조사 총괄', '연간 설문·인터뷰 프로젝트 60건 이상 수행', '4,000명 규모 온라인 조사 패널 운영 총괄'],
+      certs: ['사회조사분석사 1급', '빅데이터분석기사', 'ADsP'],
       quote: '재구매 의향 71%, 20대 응답이 가장 높게 나왔어요.',
       outputs: ['설문 원자료 요약', '타깃별 반응 리포트'],
       lines: ['설문 412명 응답 정리 거의 끝났어요.', '20대 응답 비중이 41%로 가장 높았어요.', '재구매 의향은 71%로 나왔어요.', '겨울 시즌 음료 선호도가 예년보다 높아요.'] },
     { id: 'chaelin', name: '임채린', role: '데이터 분석가', tag: '데이터', dept: 'research', photo: 'portraits/staff_04.jpg',
       status: '업무 중', task: '주말 유동인구 데이터 정리', progress: 83, home: [16.2, 5.25],
       bio: '표와 그래프에서 패턴을 찾는 게 즐거운 데이터 분석가.',
+      years: '6년차', degree: '산업공학 석사 (M.S.)',
+      education: ['국내 주요 대학원 산업공학 석사 — 데이터 분석·최적화 전공 (샘플 설정)', '국내 4년제 산업공학 학사 (샘플 설정)'],
+      specialty: '상권·유동인구 데이터 분석 · KPI 대시보드 시각화',
+      edge: ['상권·유동인구 데이터 분석', 'SQL·Python 데이터 파이프라인', 'KPI 대시보드 시각화'],
+      experience: ['전) 리테일 데이터 분석 스타트업 데이터 분석가', '전국 상권 유동인구·매출 분석 프로젝트 30건 이상', '브랜드 KPI 대시보드 설계·운영'],
+      certs: ['빅데이터분석기사', 'SQLP', 'ADsP'],
       quote: '주말 유동인구가 전주보다 9% 올랐어요.',
       outputs: ['상권 유동인구 차트', '채널별 유입 표'],
       lines: ['주말 유동인구가 전주보다 9% 올랐어요.', '상권 차트는 오늘 안에 마무리할게요.', '대학가 쪽 유입이 가장 많았습니다.', '채널별 유입 표 업데이트했어요.'] },
     { id: 'harin', name: '오하린', role: '마케팅 디렉터', tag: '마케팅', dept: 'marketing', photo: 'portraits/staff_05.jpg',
       status: '기획 중', task: '10대·20대 콘텐츠 라인 기획', progress: 58, home: [24.0, 5.0],
       bio: '짧은 문장으로 반응을 만드는 마케팅 디렉터.',
+      years: '10년차', degree: '마케팅학 박사 수료 · MBA',
+      education: ['국내 주요 대학원 마케팅학 박사 과정 수료 (샘플 설정)', '국내 주요 경영대학원 경영학 석사(MBA) — 마케팅 전공 (샘플 설정)'],
+      specialty: '숏폼·SNS 캠페인 전략 · 콘텐츠 라인 기획 · 브랜드 제휴',
+      edge: ['숏폼 콘텐츠 전략', '캠페인 기획·성과 분석', '인플루언서·제휴 네트워킹'],
+      experience: ['전) 광고대행사 디지털 마케팅 팀장 — F&B·뷰티 캠페인 리드', '숏폼 캠페인 누적 조회 1,500만 이상 집행', '캠퍼스·커머스 제휴 마케팅 기획'],
+      certs: ['Google Analytics 4 자격증', 'Google Ads 검색광고 자격증', '검색광고마케터 1급'],
       quote: '숏폼 티저 조회수가 첫날 3.2만이었어요.',
       outputs: ['콘텐츠 캘린더', '숏폼 3편 기획안'],
       lines: ['숏폼 티저 반응이 좋았어요!', '콘텐츠 라인은 세 안으로 정리했어요.', '챌린지형이면 참여가 더 올라갈 거예요.', '연말 시즌 태그를 붙이면 도달이 커져요.'] },
     { id: 'sua', name: '배수아', role: '브랜드 매니저', tag: '브랜드', dept: 'marketing', photo: 'portraits/staff_06.jpg',
       status: '작성 중', task: '신메뉴 티저 문구 3안·컬러 가이드 작성', progress: 45, home: [27.3, 6.05],
       bio: '카피 세 안과 컬러 가이드를 늘 준비해 오는 브랜드 담당.',
+      years: '7년차', degree: '시각디자인 석사 (M.Des.)',
+      education: ['국내 주요 대학원 시각디자인 석사 — 브랜드커뮤니케이션 전공 (샘플 설정)', '국내 4년제 시각디자인 학사 (샘플 설정)'],
+      specialty: '브랜드 아이덴티티 · 카피라이팅 · 패키지·컬러 가이드',
+      edge: ['브랜드 아이덴티티 설계', '카피라이팅 3안 비교', '패키지·컬러 가이드'],
+      experience: ['전) 브랜드 디자인 스튜디오 브랜드 매니저', '식음료·뷰티 브랜드 리브랜딩 프로젝트 20여 건', '브랜드 가이드북·패키지 디자인 총괄'],
+      certs: ['GTQ 그래픽기술자격 1급', '컬러리스트 산업기사', 'Adobe Certified Professional'],
       quote: '티저 문구를 세 안으로 써 뒀어요. 골라 주세요!',
       outputs: ['티저 카피 3안', '브랜드 컬러 가이드'],
       lines: ['티저 문구 세 안 중 뭐가 좋아 보여요?', '컬러 팔레트를 겨울 톤으로 맞춰 봤어요.', '첫 문장을 더 짧게 다듬어 봤어요.', '패키지 리본 색상도 같이 정해요.'] },
     { id: 'ara', name: '신아라', role: '재무 이사', tag: '재무', dept: 'finance', photo: 'portraits/staff_07.jpg',
       status: '점검 중', task: '신메뉴 원가율·손익 시뮬레이션', progress: 69, home: [3.0, 11.25],
       bio: '모든 제안에 숫자를 붙여 주는 재무 이사.',
+      years: '13년차', degree: '경영학 석사 (회계·재무)',
+      education: ['국내 주요 대학원 경영학 석사 — 회계·재무 전공 (샘플 설정)', '국내 4년제 경영학 학사 (샘플 설정)'],
+      specialty: '원가·손익 시뮬레이션 · 예산 수립 · 투자 타당성 분석',
+      edge: ['원가율·손익 구조 분석', '예산 수립·투자 타당성 평가', '재무 리스크 관리'],
+      experience: ['전) 회계법인 재무자문 파트 매니저 — 중견 소비재 기업 감사·자문', '프랜차이즈·F&B 법인 원가·손익 개선 자문', '연간 예산 수립·분기 결산 총괄'],
+      certs: ['공인회계사(CPA)', 'CFA Level III', '재경관리사'],
       quote: '신메뉴 원가율은 34%, 목표 안에 들어와요.',
       outputs: ['원가율 시뮬레이션', '채널별 손익 표'],
       lines: ['신메뉴 원가율은 34%예요.', '채널별 손익 표를 붙여 뒀어요.', '예산 안에서 충분히 시도할 수 있어요.', '연말 프로모션 비용은 따로 잡아 둘게요.'] },
     { id: 'jiyu', name: '문지유', role: '운영 매니저', tag: '운영', dept: 'finance', photo: 'portraits/staff_08.jpg',
       status: '업무 중', task: '포장재·원재료 단가 재견적', progress: 52, home: [7.0, 12.65],
       bio: '단가표를 세 번씩 확인하는 꼼꼼한 운영 매니저.',
+      years: '8년차', degree: '경영학 석사 (공급망·운영관리)',
+      education: ['국내 주요 대학원 경영학 석사 — 공급망·운영관리 전공 (샘플 설정)', '국내 4년제 경영학 학사 (샘플 설정)'],
+      specialty: '공급망·구매 관리 · 원재료 단가 협상 · 운영 SOP 표준화',
+      edge: ['원재료·포장재 단가 협상', '공급망·구매 일정 관리', '운영 SOP 표준화'],
+      experience: ['전) 식음료 프랜차이즈 본사 구매·운영 담당', '전국 200여 개 가맹점 공급·물류 운영 관리', '원재료·포장재 견적 비교·단가 인하 프로젝트'],
+      certs: ['물류관리사', '유통관리사 1급', 'CPIM (생산·재고관리 국제자격)'],
       quote: '포장재 견적이 6% 내려왔어요.',
       outputs: ['원재료 단가표', '견적 비교 메모'],
       lines: ['포장재 단가가 6% 내려왔어요.', '원재료 견적 세 곳 비교 중이에요.', '말차 분말 단가가 조금 올랐어요.', '시즌 컵·리본 단가도 확인했어요.'] },
     { id: 'daon', name: '최다온', role: '고객경험 매니저', tag: '고객경험', dept: 'lounge', photo: 'portraits/staff_09.jpg',
       status: '자료 정리', task: '회의 자료 정리·고객 후기 모니터링', progress: 88, home: [21.2, 17.9],
       bio: '팀의 자료 정리와 고객 후기를 도맡은 다정한 매니저.',
+      years: '6년차', degree: '서비스디자인·HCI 석사',
+      education: ['국내 주요 대학원 서비스디자인 석사 — HCI(인간-컴퓨터 상호작용) 전공 (샘플 설정)', '국내 4년제 산업디자인 학사 (샘플 설정)'],
+      specialty: '고객경험 설계 · VOC·후기 분석 · 접점 서비스 표준화',
+      edge: ['고객 여정·접점 설계', 'VOC·리뷰 텍스트 분석', '서비스 SOP·매뉴얼 작성'],
+      experience: ['전) 리테일·카페 고객경험(CX) 담당', '고객 후기·VOC 분석 대시보드 운영', '매장 응대·서비스 매뉴얼 설계'],
+      certs: ['CS리더스관리사', '개인정보관리사(CPPG)', 'Google Analytics 4 자격증'],
       quote: '회의 자료 정리 끝났어요. 커피 한 잔 하고 올게요!',
       outputs: ['회의 자료 묶음', '고객 후기 요약'],
       lines: ['회의 자료 정리 끝났어요!', '커피 한 잔 충전하고 다시 들어갈게요.', '결재함에 올라간 안건 확인해 봤어요.', '라운지 트리 앞에서 사진 찍는 방문객이 많아요.'] }
@@ -855,7 +991,7 @@ var VO = window.VO || {};
     { id: 'daon',    text: '회의록 정리 완료! 결재함에 3건 모두 올려 두었습니다.' }
   ];
 
-  VO.TAB_TITLE = { briefing: '오늘의 브리핑', inbox: '결재함', meeting: '회의실', guide: '안내' };
+  VO.TAB_TITLE = { briefing: '오늘의 브리핑', inbox: '결재함', meeting: '회의실', profile: '팀 프로필', guide: '안내' };
 
   /* ---------------- state ---------------- */
   VO.state = { theme: 'light', season: 'winter', paused: false, speed: 1, decisions: {} };
@@ -1647,13 +1783,20 @@ var VO = window.VO || {};
     ctx.restore();
     for (var tx = az.x + 1.3; tx < az.x + az.w; tx += 1.3) line(P(tx, az.y + .1), P(tx, az.y + az.d - .1), 'rgba(150,160,172,.18)', 1);
     for (var ty = az.y + 1.3; ty < az.y + az.d; ty += 1.3) line(P(az.x + .1, ty), P(az.x + az.w - .1, ty), 'rgba(150,160,172,.18)', 1);
-    /* atrium ring around tower */
+    /* atrium : 원형 라운드 가든 platform (soft stone disc + brass inlay rings) */
     (function () {
-      var c = P(15.6, 10.75, 0.01), s2 = cam.s;
-      ctx.save(); ctx.strokeStyle = 'rgba(190,152,84,.45)'; ctx.lineWidth = Math.max(1.5, 2.2 * s2);
-      ctx.beginPath(); ctx.ellipse(c.x, c.y, 2.75 * TW * s2, 2.75 * TW * s2 * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(190,152,84,.25)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.ellipse(c.x, c.y, 3.15 * TW * s2, 3.15 * TW * s2 * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+      var gx = 15.6, gy = 10.75, s2 = cam.s, dark = V.state.theme === 'dark';
+      var c = P(gx, gy, 0.01);
+      var rx = 2.66 * Math.SQRT2 * TW * s2, ry = rx * TH / TW;
+      ctx.save();
+      var pg = ctx.createRadialGradient(c.x, c.y, rx * 0.15, c.x, c.y, rx);
+      if (dark) { pg.addColorStop(0, 'rgba(84,76,66,.72)'); pg.addColorStop(1, 'rgba(60,57,52,.5)'); }
+      else { pg.addColorStop(0, 'rgba(253,248,238,.94)'); pg.addColorStop(1, 'rgba(238,228,210,.88)'); }
+      ctx.beginPath(); ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = pg; ctx.fill();
+      ctx.strokeStyle = dark ? 'rgba(226,186,120,.40)' : 'rgba(184,144,78,.58)'; ctx.lineWidth = Math.max(1.5, 2.2 * s2);
+      ctx.beginPath(); ctx.ellipse(c.x, c.y, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = dark ? 'rgba(226,186,120,.20)' : 'rgba(184,144,78,.32)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(c.x, c.y, rx * 0.86, ry * 0.86, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     })();
 
@@ -1665,12 +1808,12 @@ var VO = window.VO || {};
     lightPool(15.8, 3.6, 4.6, 'rgba(236,246,255,.30)');
     lightPool(26.2, 3.6, 4.2, 'rgba(255,244,226,.28)');
     lightPool(5.0, 10.6, 3.8, 'rgba(255,246,226,.28)');
-    lightPool(15.6, 10.75, 5.0, 'rgba(240,248,255,.34)');
+    lightPool(15.6, 10.75, 5.0, 'rgba(255,238,206,.36)');
     lightPool(26.4, 10.6, 4.2, 'rgba(232,240,255,.28)');
     lightPool(4.9, 16.6, 4.0, 'rgba(255,244,222,.28)');
     lightPool(15.5, 16.2, 4.4, 'rgba(255,244,222,.28)');
     lightPool(25.0, 16.6, 4.2, 'rgba(255,240,216,.28)');
-    if (winter()) lightPool(29.4, 16.6, 3.2, 'rgba(255,210,130,.46)');
+    if (winter()) lightPool(15.6, 10.7, 3.7, 'rgba(255,206,134,.46)');
 
     /* slab edge highlight */
     line(P(0, FD, 0), P(FW, FD, 0), t.slabEdge, 1.4);
@@ -2160,7 +2303,7 @@ var VO = window.VO || {};
     blockRect(bx0 - 0.12, 15.62, (bx1 - bx0) + 0.24, 1.16);
   }
 
-  /* ---------- Christmas tree ---------- */
+  /* ---------- centerpiece garden : circular bench + seasonal tree ---------- */
   function drawStar(cx, cy, R, r, fill) {
     ctx.beginPath();
     for (var i = 0; i < 10; i++) {
@@ -2170,89 +2313,313 @@ var VO = window.VO || {};
     }
     ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
   }
-  function xmasTree(x, y) {
-    prop(x, y + 0.1, function () {
-      var t = T(), s = cam.s, base = P(x, y, 0);
-      if (!winter()) {
-        /* tall ficus */
-        shadowEllipse(x, y, 0.75, 0.75, 0.3);
-        rect3(x - 0.42, y - 0.42, 0.84, 0.84, 0, 0.72, t.planter, t.planterR, t.planterF);
-        var bp = P(x, y, 0.72), r = 0.98 * TW * s, up = 1.7 * ZH * s;
-        var g = ctx.createRadialGradient(bp.x - r * 0.3, bp.y - up - r * 0.4, 1, bp.x, bp.y - up, r * 1.6);
-        g.addColorStop(0, t.plantHi); g.addColorStop(.6, t.plantMid); g.addColorStop(1, t.plantLo);
-        ctx.beginPath(); ctx.ellipse(bp.x, bp.y - up, r, r * 0.95, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-        ctx.beginPath(); ctx.ellipse(bp.x - r * 0.5, bp.y - up * 0.7, r * 0.5, r * 0.45, -0.2, 0, Math.PI * 2); ctx.fillStyle = t.plantMid; ctx.fill();
-        ctx.beginPath(); ctx.ellipse(bp.x + r * 0.5, bp.y - up * 0.55, r * 0.45, r * 0.4, 0.3, 0, Math.PI * 2); ctx.fillStyle = t.plantLo; ctx.fill();
-        return;
+  function isoCircle(cx, cy, r, z, fill, stroke, lw) {
+    var p = P(cx, cy, z || 0), s = cam.s;
+    var rx = r * Math.SQRT2 * TW * s, ry = rx * TH / TW;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+    return p;
+  }
+  function isoArc(cx, cy, r, z, a0, a1, stroke, lw) {
+    var n = 56;
+    ctx.beginPath();
+    for (var i = 0; i <= n; i++) {
+      var a = a0 + (a1 - a0) * i / n;
+      var p = P(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z || 0);
+      if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    }
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+  function cylFront(cx, cy, r, z0, z1, colTop, colBot, edge) {
+    var s = cam.s, n = 48, a0 = -Math.PI / 4, a1 = Math.PI * 0.75;
+    var pT = P(cx, cy, z1);
+    ctx.beginPath();
+    for (var i = 0; i <= n; i++) {
+      var a = a0 + (a1 - a0) * i / n;
+      var p = P(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z1);
+      if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    }
+    for (var j = n; j >= 0; j--) {
+      var a2 = a0 + (a1 - a0) * j / n;
+      var q = P(cx + Math.cos(a2) * r, cy + Math.sin(a2) * r, z0);
+      ctx.lineTo(q.x, q.y);
+    }
+    ctx.closePath();
+    var rx = r * Math.SQRT2 * TW * s;
+    var g = ctx.createLinearGradient(pT.x - rx, 0, pT.x + rx, 0);
+    g.addColorStop(0, shade(colTop, -24)); g.addColorStop(.3, colTop);
+    g.addColorStop(.62, colTop); g.addColorStop(1, colBot);
+    ctx.fillStyle = g; ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 0.9; ctx.stroke(); }
+  }
+  function ringTop(cx, cy, rOut, rIn, z, fill, edge, lw) {
+    var p = P(cx, cy, z), s = cam.s, k = Math.SQRT2 * TW * s;
+    var rxO = rOut * k, ryO = rxO * TH / TW, rxI = rIn * k, ryI = rxI * TH / TW;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, rxO, ryO, 0, 0, Math.PI * 2);
+    ctx.moveTo(p.x + rxI, p.y);
+    ctx.ellipse(p.x, p.y, rxI, ryI, 0, 0, Math.PI * 2, true);
+    ctx.fillStyle = fill; ctx.fill('evenodd');
+    if (edge) {
+      ctx.strokeStyle = edge; ctx.lineWidth = lw || 1;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rxO, ryO, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rxI, ryI, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  /* winter centerpiece : grand multi-tier Christmas tree + gifts on the bench rim */
+  function centerXmasTree(cx, cy) {
+    var s = cam.s, g0 = P(cx, cy, 0), gx = g0.x, gy = g0.y;
+    var dark = V.state.theme === 'dark';
+    function yAt(z) { return gy - z * ZH * s; }
+    /* soft warm halo behind the tree */
+    ctx.save();
+    var hy = yAt(2.9);
+    var hg = ctx.createRadialGradient(gx, hy, 8, gx, hy, 5.6 * ZH * s);
+    hg.addColorStop(0, 'rgba(255,220,152,.36)'); hg.addColorStop(.5, 'rgba(255,206,126,.14)'); hg.addColorStop(1, 'rgba(255,200,120,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(gx, hy, 5.6 * ZH * s, 0, 6.3); ctx.fill();
+    ctx.restore();
+
+    /* brass tree collar on the planter bed + trunk */
+    isoCircle(cx, cy, 0.4, 0.72, dark ? '#9C7C4A' : '#DCC08A', 'rgba(90,60,20,.5)', 1.2);
+    isoCircle(cx, cy, 0.28, 0.74, dark ? '#6E5732' : '#B5925A');
+    rect3(cx - 0.12, cy - 0.12, 0.24, 0.24, 0.74, 0.55, '#6B4A2A', '#4E341C', '#3A2512');
+
+    /* gift boxes : split so the back ones sit behind the tree */
+    var gifts = [
+      { a: 0.5,  r: 1.56, w: 0.56, d: 0.5,  h: 0.46, c: '#B5352F', rib: '#E8C36C' },
+      { a: 1.18, r: 1.66, w: 0.5,  d: 0.46, h: 0.36, c: '#F3ECDD', rib: '#B5352F' },
+      { a: 1.95, r: 1.54, w: 0.6,  d: 0.5,  h: 0.42, c: '#2F5A46', rib: '#E8C36C' },
+      { a: 2.72, r: 1.6,  w: 0.46, d: 0.46, h: 0.34, c: '#D9B26A', rib: '#8E3A1F' },
+      { a: 3.45, r: 1.52, w: 0.54, d: 0.46, h: 0.42, c: '#3E5C7A', rib: '#F3ECDD' },
+      { a: 4.35, r: 1.58, w: 0.5,  d: 0.46, h: 0.38, c: '#8E3A2E', rib: '#E8C36C' },
+      { a: 5.15, r: 1.54, w: 0.44, d: 0.42, h: 0.3,  c: '#F0E6D2', rib: '#2F5A46' }
+    ];
+    function drawGifts(front) {
+      gifts.forEach(function (g) {
+        var isFront = (Math.cos(g.a) + Math.sin(g.a)) > 0.05;
+        if (isFront !== front) return;
+        var gxw = cx + Math.cos(g.a) * g.r - g.w / 2, gyw = cy + Math.sin(g.a) * g.r - g.d / 2;
+        rect3(gxw, gyw, g.w, g.d, 0.57, g.h, g.c, shade(g.c, -24), shade(g.c, -46), 'rgba(40,20,10,.32)');
+        line(P(gxw + g.w / 2, gyw + 0.03, 0.57 + g.h + 0.006), P(gxw + g.w / 2, gyw + g.d - 0.03, 0.57 + g.h + 0.006), g.rib, Math.max(1.3, 2 * s));
+        line(P(gxw + 0.03, gyw + g.d / 2, 0.57 + g.h + 0.006), P(gxw + g.w - 0.03, gyw + g.d / 2, 0.57 + g.h + 0.006), g.rib, Math.max(1.3, 2 * s));
+        var kp = P(gxw + g.w / 2, gyw + g.d / 2, 0.57 + g.h + 0.02);
+        ctx.beginPath(); ctx.ellipse(kp.x, kp.y, Math.max(2.2, 3 * s), Math.max(1.6, 2 * s), -0.5, 0, 6.3); ctx.fillStyle = g.rib; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(kp.x, kp.y, Math.max(1.4, 1.8 * s), Math.max(1, 1.2 * s), 0.5, 0, 6.3); ctx.fillStyle = g.rib; ctx.fill();
+      });
+    }
+    drawGifts(false);
+
+    /* lush fir tiers */
+    var tiers = 7, zBase = 0.88, tierGap = 0.6, tierH = 1.0;
+    for (var ti = 0; ti < tiers; ti++) {
+      var zb = zBase + ti * tierGap;
+      var yBot = yAt(zb);
+      var th = tierH * ZH * s;
+      var halfW = (1.42 - ti * 0.155) * TW * s;
+      ctx.beginPath();
+      ctx.moveTo(gx, yBot - th);
+      ctx.quadraticCurveTo(gx + halfW * 0.5, yBot - th * 0.56, gx + halfW, yBot);
+      ctx.quadraticCurveTo(gx + halfW * 0.5, yBot + th * 0.17, gx, yBot + th * 0.1);
+      ctx.quadraticCurveTo(gx - halfW * 0.5, yBot + th * 0.17, gx - halfW, yBot);
+      ctx.quadraticCurveTo(gx - halfW * 0.5, yBot - th * 0.56, gx, yBot - th);
+      ctx.closePath();
+      var tg = ctx.createLinearGradient(gx - halfW, 0, gx + halfW, 0);
+      tg.addColorStop(0, '#103824'); tg.addColorStop(.42, '#21633E'); tg.addColorStop(.78, '#348553'); tg.addColorStop(1, '#4B9B68');
+      ctx.fillStyle = tg; ctx.fill();
+      /* inner rim shadow + soft frost highlight */
+      ctx.beginPath(); ctx.ellipse(gx, yBot + th * 0.04, halfW * 0.9, th * 0.1, 0, 0, Math.PI); ctx.fillStyle = 'rgba(8,30,20,.26)'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(gx - halfW * 0.18, yBot - th * 0.62, halfW * 0.34, th * 0.14, -0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(190,230,200,.10)'; ctx.fill();
+
+      /* fairy light dots along the tier rim */
+      var fl = 9 - Math.floor(ti * 0.7);
+      for (var f = 0; f < fl; f++) {
+        var u = (f + 0.5) / fl * 2 - 1;
+        var fx = gx + u * halfW * 0.86;
+        var fy = yBot + th * 0.09 * (1 - u * u) - th * 0.03;
+        glowAt(fx, fy, Math.max(5, 7.5 * s), 0.85);
+        ctx.beginPath(); ctx.arc(fx, fy, Math.max(1, 1.5 * s), 0, 6.3); ctx.fillStyle = f % 3 ? '#FFF1C9' : '#FFE2A0'; ctx.fill();
       }
-      var cx = base.x, by = base.y;
-      /* warm halo */
-      ctx.save();
-      var hg = ctx.createRadialGradient(cx, by - 2.6 * ZH * s, 4, cx, by - 2.6 * ZH * s, 4.6 * ZH * s);
-      hg.addColorStop(0, 'rgba(255,218,150,.34)'); hg.addColorStop(.5, 'rgba(255,205,125,.13)'); hg.addColorStop(1, 'rgba(255,200,120,0)');
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, by - 2.6 * ZH * s, 4.6 * ZH * s, 0, 6.3); ctx.fill();
-      ctx.restore();
-      shadowEllipse(x, y + 0.1, 1.0, 1.0, 0.36);
-      /* brass pot */
-      rect3(x - 0.44, y - 0.44, 0.88, 0.88, 0, 0.52, '#DCC08A', '#B5925A', '#8C6D3C', 'rgba(90,60,20,.4)');
-      line(P(x - 0.4, y + 0.44, 0.44), P(x + 0.4, y + 0.44, 0.44), 'rgba(255,236,196,.5)', 1.1);
-      /* trunk */
-      rect3(x - 0.11, y - 0.11, 0.22, 0.22, 0.52, 0.42, '#6B4A2A', '#4E341C', '#3A2512');
-      /* tiers */
-      var tiers = 5, zBase = 0.9, tierGap = 0.6, tierH = 1.04;
-      for (var ti = 0; ti < tiers; ti++) {
-        var zb = zBase + ti * tierGap;
-        var yBot = by - zb * ZH * s;
-        var th = tierH * ZH * s;
-        var halfW = (1.18 - ti * 0.195) * TW * s;
-        ctx.beginPath();
-        ctx.moveTo(cx, yBot - th);
-        ctx.quadraticCurveTo(cx + halfW * 0.5, yBot - th * 0.56, cx + halfW, yBot);
-        ctx.quadraticCurveTo(cx + halfW * 0.5, yBot + th * 0.17, cx, yBot + th * 0.1);
-        ctx.quadraticCurveTo(cx - halfW * 0.5, yBot + th * 0.17, cx - halfW, yBot);
-        ctx.quadraticCurveTo(cx - halfW * 0.5, yBot - th * 0.56, cx, yBot - th);
-        ctx.closePath();
-        var tg = ctx.createLinearGradient(cx - halfW, 0, cx + halfW, 0);
-        tg.addColorStop(0, '#123B27'); tg.addColorStop(.45, '#22643F'); tg.addColorStop(1, '#3E8E5E');
-        ctx.fillStyle = tg; ctx.fill();
-        /* tier rim shadow */
-        ctx.beginPath(); ctx.ellipse(cx, yBot + th * 0.04, halfW * 0.9, th * 0.1, 0, 0, Math.PI); ctx.fillStyle = 'rgba(8,30,20,.28)'; ctx.fill();
-        /* ornaments & lights */
-        for (var k = 0; k < 6; k++) {
-          var r1 = rnd(ti * 17 + k * 3.3 + 1), r2 = rnd(ti * 29 + k * 7.1 + 2);
-          var ox = cx + (r1 * 2 - 1) * halfW * 0.7;
-          var oy = yBot - th * (0.16 + r2 * 0.58);
-          if (k % 2 === 0) {
-            var oc = ['#C8382F', '#E8C36C', '#F5EFE2', '#B7352E', '#E0A843'][Math.floor(rnd(ti * 3 + k * 1.7) * 5)];
-            var or_ = Math.max(2, (3.0 - ti * 0.25) * s);
-            ctx.beginPath(); ctx.arc(ox, oy, or_, 0, 6.3); ctx.fillStyle = oc; ctx.fill();
-            ctx.beginPath(); ctx.arc(ox - or_ * 0.3, oy - or_ * 0.3, or_ * 0.34, 0, 6.3); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fill();
-          } else {
-            glowAt(ox, oy, Math.max(6, 8 * s), 0.85);
-            ctx.beginPath(); ctx.arc(ox, oy, Math.max(1.1, 1.6 * s), 0, 6.3); ctx.fillStyle = '#FFF2CE'; ctx.fill();
-          }
+      /* ornaments */
+      var count = ti < 2 ? 8 : (ti < 4 ? 6 : (ti < 6 ? 5 : 4));
+      var palette = ['#E8C36C', '#C8382F', '#F2D58A', '#F5EFE2', '#D9A84E', '#B7352E'];
+      for (var k = 0; k < count; k++) {
+        var r1 = rnd(ti * 17 + k * 3.3 + 1), r2 = rnd(ti * 29 + k * 7.1 + 2);
+        var ox = gx + (r1 * 2 - 1) * halfW * 0.68;
+        var oy = yBot - th * (0.18 + r2 * 0.56);
+        var or_ = Math.max(2.2, (3.3 - ti * 0.22) * s);
+        if (k % 3 === 2) {
+          glowAt(ox, oy, Math.max(7, 9 * s), 0.9);
+          ctx.beginPath(); ctx.arc(ox, oy, Math.max(1.3, 1.9 * s), 0, 6.3); ctx.fillStyle = '#FFF4D4'; ctx.fill();
+        } else {
+          var oc = palette[Math.floor(rnd(ti * 3 + k * 1.7) * palette.length)];
+          ctx.beginPath(); ctx.arc(ox, oy, or_, 0, 6.3); ctx.fillStyle = oc; ctx.fill();
+          ctx.beginPath(); ctx.arc(ox - or_ * 0.32, oy - or_ * 0.32, or_ * 0.34, 0, 6.3); ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill();
         }
       }
-      /* star */
-      var sy = by - (zBase + (tiers - 1) * tierGap + tierH * 0.98) * ZH * s;
-      glowAt(cx, sy, 3.8 * ZH * s, 0.9);
-      drawStar(cx, sy, Math.max(6, 0.5 * TW * s), Math.max(2.6, 0.22 * TW * s), '#F2CE7C');
-      drawStar(cx, sy, Math.max(3.4, 0.28 * TW * s), Math.max(1.5, 0.12 * TW * s), '#FFF3D2');
-      /* gifts at the base */
-      var gifts = [
-        [x - 1.32, y + 0.34, 0.62, 0.52, 0.46, '#B5352F', '#E8C36C'],
-        [x - 0.76, y + 0.6, 0.5, 0.44, 0.34, '#F3ECDD', '#B5352F'],
-        [x + 0.62, y + 0.4, 0.56, 0.48, 0.4, '#2F5A46', '#E8C36C']
-      ];
-      gifts.forEach(function (g) {
-        rect3(g[0], g[1], g[2], g[3], 0, g[4], g[5], shade(g[5], -22), shade(g[5], -44), 'rgba(40,20,10,.3)');
-        /* ribbon on top */
-        var gx0 = P(g[0] + g[2] / 2, g[1] + g[3] / 2, g[4] + 0.005);
-        line(P(g[0] + g[2] / 2, g[1] + 0.03, g[4] + 0.01), P(g[0] + g[2] / 2, g[1] + g[3] - 0.03, g[4] + 0.01), g[6], Math.max(1.3, 2 * s));
-        line(P(g[0] + 0.03, g[1] + g[3] / 2, g[4] + 0.01), P(g[0] + g[2] - 0.03, g[1] + g[3] / 2, g[4] + 0.01), g[6], Math.max(1.3, 2 * s));
-      });
+    }
+    /* glowing star topper */
+    var sy = yAt(zBase + (tiers - 1) * tierGap + tierH * 0.95);
+    glowAt(gx, sy, 5.4 * ZH * s, 0.95);
+    glowAt(gx, sy, 2.6 * ZH * s, 0.9);
+    drawStar(gx, sy, Math.max(8, 0.7 * TW * s), Math.max(3.4, 0.3 * TW * s), '#F2CE7C');
+    drawStar(gx, sy, Math.max(4.4, 0.36 * TW * s), Math.max(1.9, 0.15 * TW * s), '#FFF5D8');
+
+    drawGifts(true);
+  }
+
+  /* season-off centerpiece : sculptural, airy indoor olive tree */
+  function centerOliveTree(cx, cy) {
+    var s = cam.s, g0 = P(cx, cy, 0), gx = g0.x, gy = g0.y;
+    var dark = V.state.theme === 'dark';
+    function X(dx) { return gx + dx * TW * s; }
+    function Y(z) { return gy - z * ZH * s; }
+    /* ceramic planter collar + pebble bed */
+    isoCircle(cx, cy, 0.46, 0.71, dark ? '#4D525C' : '#EDE6D8', dark ? 'rgba(255,235,200,.16)' : 'rgba(120,95,60,.4)', 1.2);
+    isoCircle(cx, cy, 0.38, 0.73, dark ? '#2A2B2E' : '#6A5A46');
+    for (var i = 0; i < 26; i++) {
+      var ang = i * 2.39996, rr = 0.12 + rnd(i * 3.1 + 1) * 0.26;
+      var pp = P(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 0.74);
+      var pr = Math.max(1.4, (0.035 + rnd(i * 1.7 + 4) * 0.03) * TW * s);
+      ctx.beginPath(); ctx.ellipse(pp.x, pp.y, pr, pr * 0.6, 0, 0, 6.3);
+      ctx.fillStyle = i % 3 === 0 ? (dark ? '#8A8378' : '#E9E1D2') : (dark ? '#5C574E' : '#C9BEA9'); ctx.fill();
+    }
+
+    var bark = dark ? '#7E6A52' : '#8D7053', barkHi = dark ? '#A88F6E' : '#B8966F';
+    function bez(a, c, b, tt) {
+      var m = 1 - tt;
+      return { x: m * m * a.x + 2 * m * tt * c.x + tt * tt * b.x, y: m * m * a.y + 2 * m * tt * c.y + tt * tt * b.y };
+    }
+    function limb(p0, c1, p1, w0, w1, col) {
+      var N = 18;
+      ctx.lineCap = 'round';
+      for (var i = 0; i < N; i++) {
+        var a = bez(p0, c1, p1, i / N), b = bez(p0, c1, p1, (i + 1) / N);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = col; ctx.lineWidth = w0 + (w1 - w0) * (i / N); ctx.stroke();
+      }
+    }
+    var leaves = ['#8FA585', '#7C946F', '#A6B798', '#6B8562', '#B4C2A5', '#839B78'];
+    function cluster(wx, wz, rx, rz, n, seed, alpha) {
+      for (var i = 0; i < n; i++) {
+        var rr1 = rnd(seed + i * 2.7), rr2 = rnd(seed * 3 + i * 4.1 + 1), rr3 = rnd(seed + i * 5.3 + 2);
+        var lx = X(wx + (rr1 * 2 - 1) * rx), ly = Y(wz + (rr2 * 2 - 1) * rz);
+        var rw = (0.14 + rr3 * 0.13) * TW * s, rh = rw * (0.42 + rnd(i + seed) * 0.2);
+        ctx.save();
+        ctx.translate(lx, ly); ctx.rotate(-0.5 + rr1 * 1.3);
+        ctx.beginPath(); ctx.ellipse(0, 0, rw, rh, 0, 0, 6.3);
+        ctx.fillStyle = leaves[Math.floor(rr3 * leaves.length)];
+        ctx.globalAlpha = (alpha == null ? 0.9 : alpha) * (0.78 + rr2 * 0.22);
+        ctx.fill();
+        /* soft leaf highlight for airy depth */
+        ctx.beginPath(); ctx.ellipse(-rw * 0.15, -rh * 0.2, rw * 0.55, rh * 0.34, 0, 0, 6.3);
+        ctx.fillStyle = dark ? '#C7D4B8' : '#D7E0CB'; ctx.globalAlpha *= 0.32; ctx.fill();
+        ctx.restore();
+      }
+    }
+    /* back foliage */
+    cluster(0.02, 4.42, 0.34, 0.34, 14, 11, 0.8);
+    cluster(-0.5, 3.7, 0.36, 0.32, 14, 21, 0.78);
+    cluster(0.58, 3.82, 0.34, 0.3, 13, 31, 0.78);
+
+    /* sculptural multi-stem trunk & branches */
+    var A = { x: X(0), y: Y(0.72) };
+    limb(A, { x: X(-0.06), y: Y(1.7) }, { x: X(0.02), y: Y(2.62) }, Math.max(4, 0.15 * TW * s), Math.max(1.8, 0.06 * TW * s), bark);
+    limb({ x: X(0.01), y: Y(1.45) }, { x: X(-0.3), y: Y(2.15) }, { x: X(-0.78), y: Y(3.18) }, Math.max(2.6, 0.085 * TW * s), Math.max(1.2, 0.03 * TW * s), bark);
+    limb({ x: X(0.02), y: Y(1.8) }, { x: X(0.34), y: Y(2.5) }, { x: X(0.8), y: Y(3.3) }, Math.max(2.4, 0.075 * TW * s), Math.max(1.2, 0.028 * TW * s), bark);
+    limb({ x: X(0.02), y: Y(2.25) }, { x: X(-0.22), y: Y(3.0) }, { x: X(-0.44), y: Y(3.86) }, Math.max(2, 0.06 * TW * s), Math.max(1.1, 0.026 * TW * s), bark);
+    limb({ x: X(0.02), y: Y(2.42) }, { x: X(0.3), y: Y(3.1) }, { x: X(0.34), y: Y(4.14) }, Math.max(1.8, 0.05 * TW * s), Math.max(1, 0.022 * TW * s), bark);
+    /* bark highlight */
+    ctx.save(); ctx.globalAlpha = 0.55;
+    limb({ x: X(-0.035), y: Y(0.85) }, { x: X(-0.085), y: Y(1.7) }, { x: X(-0.005), y: Y(2.5) }, Math.max(1, 0.035 * TW * s), 1, barkHi);
+    ctx.restore();
+
+    /* front foliage layers */
+    cluster(-0.85, 3.22, 0.34, 0.3, 14, 41, 0.84);
+    cluster(0.86, 3.34, 0.34, 0.3, 14, 51, 0.84);
+    cluster(0.0, 2.92, 0.42, 0.26, 12, 61, 0.6);
+    cluster(-0.3, 4.08, 0.3, 0.28, 12, 71, 0.84);
+    cluster(0.34, 4.3, 0.3, 0.28, 12, 81, 0.84);
+    cluster(0.02, 4.84, 0.26, 0.24, 10, 91, 0.88);
+    /* a few loose olive sprigs */
+    for (var k = 0; k < 16; k++) {
+      var sx = X(-1.05 + rnd(k * 1.9 + 3) * 2.1), sy = Y(2.75 + rnd(k * 2.7 + 5) * 2.25);
+      ctx.beginPath(); ctx.ellipse(sx, sy, Math.max(1.6, 0.055 * TW * s), Math.max(0.9, 0.028 * TW * s), -0.6 + rnd(k + 9) * 1.2, 0, 6.3);
+      ctx.fillStyle = leaves[k % leaves.length]; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+
+  /* warm circular oak & ivory round bench (planter rim + soft floor ring + warm indirect glow) */
+  function gardenBench(cx, cy) {
+    var R_OUT = 2.06, R_SEAT_IN = 1.24, R_RIM = 1.17, R_BED = 1.0;
+    prop(cx, cy + 2.05, function () {
+      var t = T(), s = cam.s, dark = V.state.theme === 'dark';
+      var cuTop = dark ? '#4B453B' : '#F6F0E4';
+      var cuSideT = dark ? '#423C34' : '#EFE6D5';
+      var cuSideB = dark ? '#2A2722' : '#CDBFA6';
+      var rimTop = dark ? '#7C6440' : t.walnutTop;
+      var rimSideT = dark ? '#5C4630' : t.walnutR;
+      var rimSideB = dark ? '#3A2A1A' : t.walnutF;
+
+      shadowEllipse(cx, cy + 0.14, 2.3, 2.3, 0.36);
+
+      /* 1) oak drum plinth */
+      cylFront(cx, cy, R_OUT, 0, 0.28, t.oakTop, t.oakR, t.oakEdge);
+      isoArc(cx, cy, R_OUT - 0.006, 0.11, -Math.PI / 4, Math.PI * 0.75, dark ? 'rgba(230,196,130,.4)' : 'rgba(190,152,84,.8)', Math.max(1.1, 1.7 * s));
+
+      /* 2) ivory upholstered seat ring */
+      cylFront(cx, cy, R_OUT + 0.02, 0.28, 0.56, cuSideT, cuSideB, dark ? 'rgba(255,230,190,.10)' : 'rgba(120,95,60,.22)');
+      ringTop(cx, cy, R_OUT + 0.02, R_SEAT_IN, 0.56, cuTop, null);
+      for (var i = 0; i < 16; i++) {
+        var a = -Math.PI / 4 + Math.PI * (i + 0.5) / 16;
+        var p1 = P(cx + Math.cos(a) * R_SEAT_IN, cy + Math.sin(a) * R_SEAT_IN, 0.56);
+        var p2 = P(cx + Math.cos(a) * (R_OUT + 0.02), cy + Math.sin(a) * (R_OUT + 0.02), 0.56);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = dark ? 'rgba(255,236,205,.10)' : 'rgba(120,95,60,.15)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      isoCircle(cx, cy, R_OUT + 0.02, 0.56, null, dark ? 'rgba(255,232,190,.28)' : 'rgba(156,126,84,.5)', Math.max(1, 1.3 * s));
+      isoArc(cx, cy, R_OUT + 0.02, 0.56, -Math.PI / 4, Math.PI * 0.75, dark ? 'rgba(255,228,180,.20)' : 'rgba(255,252,244,.9)', Math.max(1.3, 1.9 * s));
+
+      /* 3) walnut planter rim + soil bed */
+      cylFront(cx, cy, R_RIM, 0.28, 0.72, rimSideT, rimSideB, 'rgba(30,18,8,.35)');
+      isoArc(cx, cy, R_RIM, 0.72, -Math.PI / 4, Math.PI * 0.75, dark ? 'rgba(255,220,160,.26)' : 'rgba(240,212,152,.7)', Math.max(1, 1.5 * s));
+      ringTop(cx, cy, R_RIM, R_BED, 0.72, rimTop, dark ? 'rgba(255,220,160,.14)' : 'rgba(70,45,20,.35)', 1);
+      isoCircle(cx, cy, R_BED, 0.66, dark ? '#201E1C' : '#5A452F');
+      for (var k = 0; k < 20; k++) {
+        var ang = k * 2.39996, rr = 0.52 + rnd(k * 2.3 + 7) * 0.4;
+        var pp = P(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 0.665);
+        var pr = Math.max(1.4, (0.03 + rnd(k * 1.3 + 2) * 0.035) * TW * s);
+        ctx.beginPath(); ctx.ellipse(pp.x, pp.y, pr * 1.5, pr * 0.75, 0, 0, 6.3);
+        ctx.fillStyle = k % 4 === 0 ? (dark ? '#3E5B3A' : '#7E9A6C') : (k % 4 === 1 ? (dark ? '#2E4A33' : '#5F8055') : (k % 4 === 2 ? (dark ? '#6E675B' : '#CFC4B0') : (dark ? '#57524A' : '#E4DBC9')));
+        ctx.fill();
+      }
+
+      /* 4) seasonal centerpiece */
+      if (winter()) centerXmasTree(cx, cy); else centerOliveTree(cx, cy);
     });
-    blockRect(x - 0.58, y - 0.5, 1.16, 1.1);
+    blockRect(cx - 2.0, cy - 2.0, 4.0, 4.0);
+  }
+
+  /* cozy lounge corner side table (replaces the old corner tree) */
+  function sideTable(x, y) {
+    prop(x, y + 0.2, function () {
+      var s = cam.s;
+      shadowEllipse(x, y, 0.55, 0.55, 0.28);
+      line(P(x - 0.3, y, 0), P(x - 0.3, y, 0.5), '#A88444', Math.max(1.6, 2.2 * s));
+      line(P(x + 0.3, y, 0), P(x + 0.3, y, 0.5), '#A88444', Math.max(1.6, 2.2 * s));
+      line(P(x, y + 0.3, 0), P(x, y + 0.3, 0.5), '#A88444', Math.max(1.6, 2.2 * s));
+      isoCircle(x, y, 0.46, 0.56, '#F7F3EC', 'rgba(110,90,60,.38)', 1.2);
+      var cp = P(x - 0.14, y + 0.12, 0.6);
+      ctx.fillStyle = '#EDE4D2'; ctx.fillRect(cp.x - 3 * s, cp.y - 5.5 * s, 6 * s, 5.5 * s);
+      glowAt(cp.x, cp.y - 7 * s, 8.5 * s, 0.8);
+      ctx.beginPath(); ctx.arc(cp.x, cp.y - 6.5 * s, Math.max(1, 1.4 * s), 0, 6.3); ctx.fillStyle = '#FFE9B5'; ctx.fill();
+      mug(x + 0.18, y - 0.02, 0.57);
+      var bp = P(x + 0.02, y + 0.24, 0.585);
+      ctx.fillStyle = winter() ? 'rgba(142,58,46,.92)' : 'rgba(78,99,216,.7)'; ctx.fillRect(bp.x - 6 * s, bp.y - 2.6 * s, 12 * s, 5 * s);
+      ctx.fillStyle = 'rgba(246,240,226,.75)'; ctx.fillRect(bp.x - 6 * s, bp.y - 2.2 * s, 12 * s, 0.9 * s);
+    });
+    blockRect(x - 0.42, y - 0.42, 0.84, 0.84);
   }
 
   function tripod(x, y) {
@@ -2393,54 +2760,8 @@ var VO = window.VO || {};
     cabinet(8.5, 7.85, 1.15, 0.62, 2.1);
     bookshelf(0.95, 11.65, 1.4, 0.5, 1.95, 12);
     plant(9.05, 12.8, 0.85);
-    /* ---------- ATRIUM (x 10.4..20.8) : NOVA tower ---------- */
-    (function () {
-      var tx = 14.3, ty = 9.5, tw = 2.6, td = 2.6;
-      prop(tx + 1.3, ty + 1.3 + 0.3, function () {
-        var t = T(), s = cam.s;
-        shadowEllipse(tx + 1.3, ty + 1.4, 1.7, 1.7, 0.36);
-        /* plinth */
-        rect3(tx - 0.15, ty - 0.15, tw + 0.3, td + 0.3, 0, 0.28, t.steelTop, t.steelR, t.steelF, 'rgba(60,70,80,.4)');
-        /* body */
-        rect3(tx + 0.18, ty + 0.18, tw - 0.36, td - 0.36, 0.28, 3.45, '#1C2836', '#0E1722', '#0A1119', 'rgba(0,0,0,.4)');
-        /* LED bands on both visible faces (+y front-left, +x front-right) */
-        var fx0 = tx + 0.18, fx1 = tx + tw - 0.18, fy0 = ty + 0.18, fy1 = ty + td - 0.18;
-        for (var r = 0; r < 6; r++) {
-          var z = 0.62 + r * 0.5;
-          /* +y face */
-          planeY(fx0 + 0.05, fx1 - 0.05, fy1 + 0.01, z, z + 0.2, function (w, h) {
-            var g = ctx.createLinearGradient(0, 0, w, 0);
-            g.addColorStop(0, 'rgba(86,214,255,.14)'); g.addColorStop(.5, 'rgba(112,230,255,.6)'); g.addColorStop(1, 'rgba(86,214,255,.12)');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-            for (var i = 0; i < 14; i++) { if (rnd(r * 7 + i * 2.3) > 0.42) { ctx.fillStyle = rnd(i * 1.7 + r) > 0.4 ? 'rgba(90,235,170,.9)' : 'rgba(255,180,100,.85)'; ctx.fillRect(w * (0.05 + i * 0.065), h * 0.25, w * 0.035, h * 0.5); } }
-          });
-          /* +x face */
-          planeX(fx1 + 0.01, fy0 + 0.05, fy1 - 0.05, z, z + 0.2, function (w, h) {
-            var g = ctx.createLinearGradient(0, 0, w, 0);
-            g.addColorStop(0, 'rgba(112,230,255,.55)'); g.addColorStop(.5, 'rgba(86,214,255,.25)'); g.addColorStop(1, 'rgba(86,214,255,.12)');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-            for (var i = 0; i < 14; i++) { if (rnd(r * 5 + i * 3.1 + 4) > 0.45) { ctx.fillStyle = rnd(i * 2.1 + r + 1) > 0.4 ? 'rgba(240,200,110,.9)' : 'rgba(90,235,170,.85)'; ctx.fillRect(w * (0.05 + i * 0.065), h * 0.25, w * 0.035, h * 0.5); } }
-          });
-        }
-        /* NOVA wordmark on +y face */
-        planeY(fx0 + 0.2, fx1 - 0.2, fy1 + 0.012, 3.08, 3.62, function (w, h) {
-          ctx.fillStyle = 'rgba(6,12,20,.9)'; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = 'rgba(226,186,110,.8)'; ctx.lineWidth = 0.03; ctx.strokeRect(0.03, 0.03, w - 0.06, h - 0.06);
-          ctx.fillStyle = '#F2CE8C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.font = '800 ' + (h * 0.66).toFixed(3) + 'px ' + SERIF;
-          ctx.fillText('N O V A', w / 2, h * 0.54);
-        });
-        /* cap + beacon */
-        rect3(tx + 0.06, ty + 0.06, tw - 0.12, td - 0.12, 3.73, 0.2, '#E7EAED', '#A9B2BC', '#7C8793', 'rgba(40,50,60,.4)');
-        var bp = P(tx + 1.3, ty + 1.3, 3.95);
-        line(bp, P(tx + 1.3, ty + 1.3, 4.6), '#8C96A0', Math.max(1.4, 2 * s));
-        glowAt(bp.x, P(tx + 1.3, ty + 1.3, 4.62).y, 14 * s, 0.9);
-        ctx.beginPath(); ctx.arc(bp.x, P(tx + 1.3, ty + 1.3, 4.62).y, Math.max(2, 2.8 * s), 0, 6.3); ctx.fillStyle = '#FFE1A6'; ctx.fill();
-        /* glow pool around tower base */
-        lightPool(tx + 1.3, ty + 1.3, 2.6, 'rgba(110,200,255,.28)');
-      });
-      blockRect(tx - 0.2, ty - 0.2, tw + 0.4, td + 0.4);
-    })();
+    /* ---------- ATRIUM (x 10.4..20.8) : 원형 라운드 벤치 + 센터피스 트리 ---------- */
+    gardenBench(15.6, 10.75);
     plant(10.95, 8.1, 1.0); plant(20.3, 8.1, 1.0); plant(10.95, 12.95, 1.0); plant(20.25, 12.95, 1.0);
     /* ---------- MEETING (x 21.4..31.2, y 7.6..13.4) ---------- */
     (function () {
@@ -2510,7 +2831,9 @@ var VO = window.VO || {};
     armchair(26.65, 15.65, '#6F8A74');
     coffeeTable(23.65, 16.15, 1.75, 0.85);
     floorLamp(27.55, 14.95);
-    xmasTree(29.45, 16.75);
+    /* cozy lounge corner : side table + potted plant beside the armchair (replaces corner tree) */
+    sideTable(28.35, 16.55);
+    plant(30.25, 17.45, 1.05);
     plant(11.15, 18.55, 0.85, 'poin');
     plant(20.3, 18.5, 0.85, 'poin');
     plant(27.0, 18.6, 0.85, 'poin');
@@ -2825,7 +3148,7 @@ var VO = window.VO || {};
     LABEL_BOXES = [];
     var s = cam.s, mobile = V.isMobile();
     LABELS.forEach(function (l) {
-      var p = P(l.x, l.y, l.z);
+      var p = P((mobile && l.mx != null) ? l.mx : l.x, (mobile && l.my != null) ? l.my : l.y, (mobile && l.mz != null) ? l.mz : l.z);
       var fs = mobile ? clamp(9.5 * s / 0.42, 9, 11.5) : clamp(11.5 * s / 0.65, 9.5, 13);
       var active = hover && hover.type === 'label' && hover.id === l.id;
       var deptCol = l.color || V.DEPTS[l.id].color;
@@ -2935,7 +3258,7 @@ var VO = window.VO || {};
     cam.oy = (H + cam.padShiftY * 2) / 2 + cam.bcY * cam.s + cam.panY;
   }
   function resetView() {
-    cam.zoom = V.isMobile() ? 1.5 : 1.045;
+    cam.zoom = V.isMobile() ? 1.68 : 1.045;
     cam.panX = 0; cam.panY = 0;
     if (V.isMobile()) {
       /* focus the centre of the campus (atrium / meeting / lounge) */
@@ -3064,7 +3387,7 @@ var VO = window.VO || {};
         { id: 'research',  text: '리서치실', x: 12.0, y: 6.4, z: 0.15 },
         { id: 'marketing', text: '마케팅실', x: 23.0, y: 6.45, z: 0.15 },
         { id: 'finance',   text: '재무실', x: 2.1, y: 12.95, z: 0.15 },
-        { id: 'atrium',    text: '아트리움 · NOVA 타워', x: 15.6, y: 13.1, z: 0.15 },
+        { id: 'atrium',    text: '아트리움 · 라운드 가든', x: 15.6, y: 13.2, z: 0.15, mx: 12.35, my: 13.1, mz: 0.15 },
         { id: 'meeting',   text: '회의실', x: 29.55, y: 8.35, z: 0.15 },
         { id: 'ceo',       text: '대표실', x: 4.9, y: 18.85, z: 0.15 },
         { id: 'lounge',    text: '라운지 · 에스프레소 바', x: 14.2, y: 18.9, z: 0.15 }
@@ -3462,30 +3785,65 @@ var VO = window.VO || {};
   function portraitImg(m, cls) {
     return '<span class="' + (cls || 'av') + '"><img src="' + m.photo + '" alt="' + m.name + ' (가상 인물)"></span>';
   }
+  var PF_NOTE = '※ 체험 데모용 가상 프로필(샘플 설정)입니다. 고객사 실제 팀원 정보로 교체 납품됩니다.';
+  var CAP_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.5 1.4 3.4 2.1 5.5 2.1s4-.7 5.5-2.1v-4.4"/><path d="M21.5 9.5v5"/></svg>';
+
   function openAgentCard(id) {
     var m = V.memberById(id); if (!m) return;
     var dept = V.DEPTS[m.dept];
-    modalBody.innerHTML = '<div class="ac" style="--dc:var(--c-' + m.dept + ')">' +
-      '<div class="ac-head">' +
-        portraitImg(m, 'ac-av') +
-        '<div class="ac-id">' +
+    var edu = m.education || [];
+    var edge = m.edge || [];
+    var exp = m.experience || [];
+    var certs = m.certs || [];
+    modalBody.innerHTML = '<div class="pf" style="--dc:var(--c-' + m.dept + ')">' +
+      '<div class="pf-bar">' +
+        '<span class="pf-kicker">EXECUTIVE PROFILE</span>' +
+        '<span class="pf-sample">가상 샘플 프로필</span>' +
+      '</div>' +
+      '<div class="pf-grid">' +
+        '<aside class="pf-side">' +
+          '<span class="pf-av"><img src="' + m.photo + '" alt="' + m.name + ' (가상 인물)"></span>' +
           '<span class="dept-chip"><i></i>' + dept.name + '</span>' +
-          '<h3 id="modalTitle">' + m.name + '</h3>' +
-          '<p>' + m.role + '</p>' +
+          '<h3 id="modalTitle" class="pf-name">' + m.name + '</h3>' +
+          '<p class="pf-role">' + m.role + '</p>' +
+          '<div class="pf-badges">' +
+            '<span class="pf-badge deg">' + CAP_IC + m.degree + '</span>' +
+            '<span class="pf-badge yrs">경력 ' + m.years + '</span>' +
+          '</div>' +
           '<span class="ac-status"><i></i>' + m.status + '</span>' +
+          '<p class="pf-bio">' + m.bio + '</p>' +
+          '<div class="pf-spec"><span>전문 분야</span><b>' + m.specialty + '</b></div>' +
+          '<div class="ac-task">' +
+            '<div class="ac-task-top"><span>오늘의 업무</span><b>' + m.progress + '%</b></div>' +
+            '<div class="ac-task-name">' + m.task + '</div>' +
+            '<div class="prog"><span style="width:' + m.progress + '%"></span></div>' +
+          '</div>' +
+        '</aside>' +
+        '<div class="pf-main">' +
+          '<section class="pf-sec pf-edu"><h4>학력</h4><ul class="pf-list">' +
+            edu.map(function (e) { return '<li>' + e + '</li>'; }).join('') +
+          '</ul></section>' +
+          '<section class="pf-sec pf-edge"><h4>핵심 경쟁력</h4><div class="pf-chips">' +
+            edge.map(function (e) { return '<span>' + e + '</span>'; }).join('') +
+          '</div></section>' +
+          '<section class="pf-sec pf-exp"><h4>주요 경험</h4><ul class="pf-list">' +
+            exp.map(function (e) { return '<li>' + e + '</li>'; }).join('') +
+          '</ul></section>' +
+          '<section class="pf-sec pf-certs"><h4>보유 자격증</h4><div class="pf-chips cert">' +
+            certs.map(function (c) { return '<span>' + c + '</span>'; }).join('') +
+          '</div></section>' +
+          '<blockquote class="ac-quote">“' + m.quote + '”</blockquote>' +
+          '<section class="pf-sec pf-out"><h4>이번 주 산출물</h4><div class="tags">' +
+            m.outputs.map(function (o) { return '<span>' + o + '</span>'; }).join('') +
+          '</div></section>' +
         '</div>' +
       '</div>' +
-      '<p class="ac-bio">' + m.bio + '</p>' +
-      '<div class="ac-task">' +
-        '<div class="ac-task-top"><span>오늘의 업무</span><b>' + m.progress + '%</b></div>' +
-        '<div class="ac-task-name">' + m.task + '</div>' +
-        '<div class="prog"><span style="width:' + m.progress + '%"></span></div>' +
+      '<p class="pf-note">' + PF_NOTE + '</p>' +
+      '<div class="pf-foot">' +
+        '<button type="button" class="btn ghost grow" data-dept="' + m.dept + '">' + dept.name + ' 부서 카드 보기 →</button>' +
       '</div>' +
-      '<blockquote class="ac-quote">“' + m.quote + '”</blockquote>' +
-      '<span class="ac-lab">이번 주 산출물</span>' +
-      '<div class="tags">' + m.outputs.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div>' +
-      '<button type="button" class="btn ghost wide" data-dept="' + m.dept + '" style="margin-top:14px">' + dept.name + ' 부서 카드 보기 →</button>' +
     '</div>';
+    modalCard.classList.add('pf-wide');
     openModal();
   }
 
@@ -3509,11 +3867,12 @@ var VO = window.VO || {};
       '<div class="tags">' + d.tasks.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
       (mem.length ? '<span class="ac-lab" style="margin-top:14px">팀원 ' + mem.length + '명</span>' +
       mem.map(function (m) {
-        return '<button type="button" class="dc-m" data-agent="' + m.id + '">' + portraitImg(m, 'av') + '<span class="dc-m-t"><b>' + m.name + '</b><span>' + m.role + '</span></span><span class="dc-m-go">→</span></button>';
+        return '<button type="button" class="dc-m" data-agent="' + m.id + '">' + portraitImg(m, 'av') + '<span class="dc-m-t"><b>' + m.name + '</b><span>' + m.role + ' · ' + m.degree + '</span></span><span class="dc-m-go">→</span></button>';
       }).join('') : '') +
       (prop ? '<button type="button" class="btn primary wide" data-goto-proposal="' + prop.id + '" style="margin-top:14px">관련 결재 보기 · ' + prop.tag + ' →</button>' : '') +
       extra +
     '</div>';
+    modalCard.classList.remove('pf-wide');
     openModal();
   }
 
@@ -3526,6 +3885,25 @@ var VO = window.VO || {};
       el.classList.add('flash');
       setTimeout(function () { el.classList.remove('flash'); }, 1500);
     }, 120);
+  }
+
+  /* ================= TEAM ROSTER (팀 프로필) ================= */
+  function rosterHTML(m) {
+    var dept = V.DEPTS[m.dept];
+    return '<button type="button" class="rc" data-agent="' + m.id + '" style="--dc:var(--c-' + m.dept + ')" aria-label="' + m.name + ' ' + m.role + ' 상세 프로필 보기">' +
+      '<span class="rc-av"><img src="' + m.photo + '" alt="' + m.name + ' (가상 인물)"></span>' +
+      '<span class="rc-body">' +
+        '<span class="rc-top"><b>' + m.name + '</b><span class="rc-role">' + m.role + '</span><span class="rc-dept">' + dept.name + '</span></span>' +
+        '<span class="rc-pills"><em class="rc-deg">' + CAP_IC + m.degree + '</em><em class="rc-yrs">경력 ' + m.years + '</em></span>' +
+        '<span class="rc-spec">' + m.specialty + '</span>' +
+        '<span class="rc-meta"><span class="k">핵심</span>' + m.edge[0] + '<i>·</i><span class="k">자격</span>' + m.certs[0] + '</span>' +
+      '</span>' +
+      '<span class="rc-go" aria-hidden="true">→</span>' +
+    '</button>';
+  }
+  function renderRoster() {
+    var el = $('#rosterList'); if (!el) return;
+    el.innerHTML = V.MEMBERS.map(rosterHTML).join('');
   }
 
   /* ================= THEME / SEASON / CONTROLS ================= */
@@ -3731,6 +4109,11 @@ var VO = window.VO || {};
     var b = e.target.closest('[data-agent]'); if (!b) return;
     openAgentCard(b.dataset.agent);
   });
+  $('#rosterList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-agent]'); if (!b) return;
+    openAgentCard(b.dataset.agent);
+  });
+  $('#teamAllBtn').addEventListener('click', function () { openSheetOrTab('profile'); });
   $('#resetBtn').addEventListener('click', function () {
     V.PROPOSALS.forEach(function (p) { state.decisions[p.id] = { choice: null, status: 'pending' }; });
     V.saveState(); renderInbox(); renderApplied();
@@ -3781,6 +4164,7 @@ var VO = window.VO || {};
   applySeason(state.season, true);
   renderKpis(); renderTrend(); renderChannels(); renderNotes(); renderReports();
   renderInbox(); renderApplied(); renderAgenda(); renderMeetingLog();
+  renderRoster();
   $('#teamGrid').innerHTML = V.MEMBERS.map(function (m) {
     return '<button type="button" class="tm" data-agent="' + m.id + '" style="--dc:var(--c-' + m.dept + ')"><span class="av"><img src="' + m.photo + '" alt="' + m.name + ' (가상 인물)"></span><b>' + m.name + '</b><span>' + m.tag + '</span></button>';
   }).join('');
