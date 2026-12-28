@@ -180,6 +180,11 @@ html[data-theme="dark"] .ctl.solid.on{background:#C25A32;color:#FFF0E2}
 .meta-row{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 10px;font-size:11.5px;color:var(--muted);font-weight:600}
 .meta-row .live{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:700}
 .meta-row .live i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+.src-badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;margin:0 0 10px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:-.005em;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.src-badge svg{width:12px;height:12px;flex:none;color:var(--faint)}
+.src-badge b{color:var(--ink-2);font-weight:800}
 
 /* KPI */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -758,6 +763,7 @@ html[data-theme="dark"] .bc-cta{background:linear-gradient(135deg,#3A2A20 0%,#6A
           <span class="chip sample">샘플 데모 데이터</span>
         </div>
         <div class="meta-row"><span id="briefPeriod">가상 운영일 · 12월 3주차</span><span class="live"><i></i>실시간 업데이트</span></div>
+        <p class="src-badge" id="srcBadge" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.2" ry="2.8"/><path d="M4.8 6.2v5.6c0 1.55 3.22 2.8 7.2 2.8s7.2-1.25 7.2-2.8V6.2"/><path d="M4.8 11.8v5.6c0 1.55 3.22 2.8 7.2 2.8s7.2-1.25 7.2-2.8v-5.6"/></svg><span>출처: 체험용 가상 샘플 · 기준 <b>2026-12-28</b></span></p>
         <button type="button" class="bc-cta" id="briefCardBtn" aria-label="오늘의 브리핑을 1장 보고서 카드로 미리 보고 PNG(2배 고해상도)로 저장">
           <span class="bc-cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M7.5 9.5h9M7.5 13h5.5"/><path d="M15.5 16.5h2"/></svg></span>
           <span class="bc-cta-tx"><b>원클릭 브리핑 카드 (PNG)</b><span>핵심 KPI · 9인 스쿼드 · 히트맵 · 3줄 브리핑 → 2× PNG 1장</span></span>
@@ -4860,7 +4866,7 @@ var VO = window.VO || {};
     hmFitFont(g, noteTxt, maxW - 190, 700, 10, 8);
     g.fillStyle = C.muted; g.fillText(noteTxt, P, footTop + 22);
     g.font = bcF(600, 10); g.fillStyle = C.faint;
-    g.fillText('생성 일시 · ' + m.at, P, footTop + 40);
+    g.fillText('생성 일시 · ' + m.at + '  ·  출처: 체험용 가상 샘플 · 기준 2026-12-28', P, footTop + 40);
     var wm = 'Made by 로켓 오피스';
     g.font = bcF(800, 13); g.fillStyle = C.ink2; g.textAlign = 'right';
     g.fillText(wm, W - P, footTop + 28);
