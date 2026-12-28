@@ -527,6 +527,63 @@ html[data-theme="dark"] .hm-card{
   box-shadow:0 12px 30px rgba(30,20,8,.3);transition:all .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ============ one-click briefing card (2× PNG report) ============ */
+.bc-chrome-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,#FF9A62 0%,#E4572E 100%);color:#1B0E06;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(228,87,46,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,filter .15s}
+.bc-chrome-btn svg{width:15px;height:15px;flex:none}
+.bc-chrome-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.bc-chrome-btn:active{transform:translateY(1px)}
+.bc-cta{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 10px;padding:10px 12px;border-radius:15px;
+  background:linear-gradient(135deg,#2B2622 0%,#5A3A26 58%,#94401F 100%);color:#FFF4E2;
+  box-shadow:0 8px 22px rgba(60,30,10,.22),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s,box-shadow .15s}
+.bc-cta:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(60,30,10,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.bc-cta:active{transform:translateY(1px)}
+.bc-cta-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,154,98,.22);color:#FFB583}
+.bc-cta-ic svg{width:18px;height:18px}
+.bc-cta-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bc-cta-tx b{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.bc-cta-tx span{font-size:10px;font-weight:600;color:rgba(255,244,226,.72);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-cta-go{flex:none;font-size:15px;font-weight:800;color:#FFB583}
+html[data-theme="dark"] .bc-cta{background:linear-gradient(135deg,#3A2A20 0%,#6A3A22 58%,#9C4724 100%)}
+
+.bc-modal{position:fixed;inset:0;z-index:170;display:flex;align-items:center;justify-content:center;padding:14px}
+.bc-modal[hidden]{display:none}
+.bc-modal-bg{position:absolute;inset:0;background:rgba(20,14,8,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fadein .2s ease}
+.bc-modal-box{position:relative;width:min(680px,100%);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;
+  box-shadow:0 30px 90px rgba(16,10,4,.5);animation:pop .24s cubic-bezier(.2,.9,.3,1.1);outline:none}
+.bc-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bc-modal-eyebrow{margin:0 0 2px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.bc-modal-head h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.bc-modal-x{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2);font-size:12px;font-weight:700}
+.bc-modal-x:hover{background:var(--accent);color:var(--accent-on)}
+.bc-modal-body{flex:1;min-height:0;overflow:auto;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);padding:8px;-webkit-overflow-scrolling:touch}
+.bc-modal-body img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 26px rgba(40,28,12,.18);background:#fff}
+.bc-modal-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:0}
+.bc-modal-meta .bm-file{color:var(--ink-2);font-weight:800;word-break:break-all;font-variant-numeric:tabular-nums}
+.bc-modal-meta .bm-dim{font-variant-numeric:tabular-nums}
+.bc-modal-meta .bm-pill{padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-variant-numeric:tabular-nums}
+.bc-modal-foot{display:flex;justify-content:flex-end;gap:8px;flex:none}
+.bc-modal-foot .btn{height:38px}
+.bc-modal-foot .btn.primary svg{width:15px;height:15px}
+.toast{z-index:200}
+@media (max-width: 1023px){
+  .bc-chrome-btn{height:30px;width:30px;padding:0;border-radius:10px;justify-content:center}
+  .bc-chrome-btn .bc-tx{display:none}
+  .bc-cta{padding:9px 10px;border-radius:13px;gap:8px}
+  .bc-cta-tx b{font-size:12.5px}
+  .bc-cta-tx span{font-size:9.5px}
+  .bc-modal{padding:8px}
+  .bc-modal-box{padding:12px 12px 11px;border-radius:18px;max-height:calc(100dvh - 16px)}
+  .bc-modal-head h3{font-size:16px}
+  .bc-modal-foot .btn{height:36px;padding:0 12px;font-size:12px}
+}
+@media (max-width: 380px){
+  .bc-cta-tx span{display:none}
+  .bc-modal-meta{font-size:10.5px}
+}
+
 /* ============ mobile tabbar / sheet / backdrop ============ */
 .tabbar{display:none}
 .backdrop{display:none}
@@ -620,6 +677,7 @@ html[data-theme="dark"] .hm-card{
       <span class="bsub">노바 리서치 오피스 · 1호 체험 데모</span>
     </div>
     <div class="chrome-r">
+      <button type="button" class="bc-chrome-btn" id="briefChromeBtn" aria-label="원클릭 브리핑 카드 (PNG) 미리보기 — 오늘의 경영 브리핑을 2배 고해상도 카드로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M7.5 9.5h9M7.5 13h5.5"/><path d="M15.5 16.5h2"/></svg><span class="bc-tx">원클릭 브리핑 카드 (PNG)</span></button>
       <button type="button" class="season-btn on" id="seasonBtn" aria-pressed="true" aria-label="겨울 시즌 테마 전환"><span class="s-ic" aria-hidden="true">🎄</span><span class="s-tx" id="seasonTx">겨울 시즌 · ON</span></button>
       <span class="pill"><i></i>샘플 데이터</span>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="다크 모드로 전환" aria-pressed="false">
@@ -700,6 +758,11 @@ html[data-theme="dark"] .hm-card{
           <span class="chip sample">샘플 데모 데이터</span>
         </div>
         <div class="meta-row"><span id="briefPeriod">가상 운영일 · 12월 3주차</span><span class="live"><i></i>실시간 업데이트</span></div>
+        <button type="button" class="bc-cta" id="briefCardBtn" aria-label="오늘의 브리핑을 1장 보고서 카드로 미리 보고 PNG(2배 고해상도)로 저장">
+          <span class="bc-cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M7.5 9.5h9M7.5 13h5.5"/><path d="M15.5 16.5h2"/></svg></span>
+          <span class="bc-cta-tx"><b>원클릭 브리핑 카드 (PNG)</b><span>핵심 KPI · 9인 스쿼드 · 히트맵 · 3줄 브리핑 → 2× PNG 1장</span></span>
+          <span class="bc-cta-go" aria-hidden="true">→</span>
+        </button>
         <div class="kpis" id="kpis"></div>
         <div class="card hm-card" id="heatmapCard">
           <div class="card-head hm-head"><h3>서울 25구 상권 히트맵</h3><span class="chip tiny">샘플 · 25개 구</span><button type="button" class="hm-save" id="hmSaveBtn" aria-label="히트맵 이미지 저장 (PNG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>이미지 저장 (PNG)</button></div>
@@ -809,6 +872,7 @@ html[data-theme="dark"] .hm-card{
           <ol class="steps">
             <li><div><b>방 · 팀원 클릭</b><span>공간이나 팀원을 누르면 카드가 열립니다. 팀원은 학력·핵심 경쟁력·주요 경험·보유 자격증이 담긴 상세 프로필로 열립니다.</span></div></li>
             <li><div><b>지역 히트맵</b><span>브리핑 탭의 ‘서울 25구 상권 히트맵’에서 유동인구 지수 · 권역 성장률 · 임대료 등급을 바꿔 보고, 구 타일을 눌러 상세 카드를 열어 봅니다. 헤더의 <b>이미지 저장 (PNG)</b> 버튼으로 현재 히트맵을 SNS용 고해상도 PNG로 바로 저장할 수 있어요. (체험 데모용 샘플 데이터)</span></div></li>
+            <li><div><b>원클릭 브리핑 카드 (PNG)</b><span>브리핑 탭 상단의 <b>원클릭 브리핑 카드</b> 버튼(또는 상단 바의 브리핑 카드 버튼)을 누르면 핵심 KPI · 9인 스쿼드 · 부서 리서치 · 서울 25구 히트맵 요약 · 오늘의 3줄 경영 브리핑을 1장 보고서 카드로 미리 보고, <b>PNG 다운로드 (2× 고해상도)</b>로 저장할 수 있어요.</span></div></li>
             <li><div><b>결재함에서 선택</b><span>부서 제안의 A·B·C안 중 하나를 고르고 승인하거나 보류합니다.</span></div></li>
             <li><div><b>회의 소집</b><span>팀원 9명이 회의실로 모여 안건을 논의하고 회의록을 남깁니다.</span></div></li>
             <li><div><b>배속 · 일시정지 · 시즌 · 다크</b><span>오피스 움직임의 속도, 겨울 시즌 연출, 화면 테마를 바꿔 봅니다. 드래그로 이동, 휠/핀치로 줌.</span></div></li>
@@ -853,6 +917,28 @@ html[data-theme="dark"] .hm-card{
   <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
     <button type="button" class="modal-x" id="modalClose" aria-label="닫기">✕</button>
     <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- BRIEFING CARD PREVIEW MODAL -->
+<div class="bc-modal" id="briefModal" hidden>
+  <div class="bc-modal-bg" data-bc-close aria-hidden="true"></div>
+  <div class="bc-modal-box" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="bc-modal-head">
+      <div class="bc-modal-titles">
+        <p class="bc-modal-eyebrow">BRIEFING CARD · 2× PNG</p>
+        <h3 id="briefModalTitle">원클릭 브리핑 카드 미리보기</h3>
+      </div>
+      <button type="button" class="bc-modal-x" id="briefClose" aria-label="브리핑 카드 미리보기 닫기">✕</button>
+    </div>
+    <div class="bc-modal-body">
+      <img id="briefImg" alt="오늘의 경영 브리핑 카드 미리보기">
+    </div>
+    <div class="bc-modal-meta" id="briefMeta"></div>
+    <div class="bc-modal-foot">
+      <button type="button" class="btn ghost" id="briefClose2">닫기</button>
+      <button type="button" class="btn primary" id="briefDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>PNG 다운로드 (2× 고해상도)</button>
+    </div>
   </div>
 </div>
 
@@ -4329,13 +4415,22 @@ var VO = window.VO || {};
   function hmEnsureFonts(cb) {
     /* guarantee Pretendard 600/700/800 are loaded before drawing text to canvas */
     try {
-      if (!document.fonts || !document.fonts.load) { cb(); return; }
+      if (!document.fonts || !document.fonts.load) { cb(false); return; }
       Promise.all([
         document.fonts.load('600 14px Pretendard', '서울 상권 0123456789'),
         document.fonts.load('700 14px Pretendard', '서울 상권 0123456789'),
         document.fonts.load('800 30px Pretendard', '서울 상권 0123456789')
-      ]).then(function () { return document.fonts.ready; }).then(function () { cb(); }, function () { cb(); });
-    } catch (e) { cb(); }
+      ]).then(function () { return document.fonts.ready; }).then(function () {
+        var r = {
+          ok600: document.fonts.check('600 14px Pretendard', '서울 상권 0123456789'),
+          ok700: document.fonts.check('700 14px Pretendard', '서울 상권 0123456789'),
+          ok800: document.fonts.check('800 30px Pretendard', '서울 상권 0123456789')
+        };
+        r.ok = r.ok600 && r.ok700 && r.ok800;
+        window.__VO_FONTS = r;
+        cb(r.ok);
+      }, function () { cb(false); });
+    } catch (e) { cb(false); }
   }
   function hmDownload() {
     var name = 'rocket-office-heatmap-' + HM.mode + '.png';
@@ -4357,6 +4452,496 @@ var VO = window.VO || {};
         toast('히트맵 이미지를 PNG로 저장했어요 · ' + name);
       } catch (e) { toast('이미지 저장을 지원하지 않는 브라우저예요'); }
     });
+  }
+
+  /* ============================================================
+     ONE-CLICK BRIEFING CARD — 1장 경영 브리핑 보고서 (Canvas 2D · 2× HiDPI)
+     핵심 KPI · 9인 스쿼드 · 부서 리서치 · 서울 25구 히트맵 요약 · 3줄 경영 브리핑
+     ============================================================ */
+  var BC = { canvas: null, name: '', meta: null, fontOk: false, prevFocus: null };
+  function bcF(w, s) { return w + ' ' + s + 'px ' + HM_FF; }
+  function bcAlpha(col, a) {
+    col = (col || '').trim();
+    if (col.charAt(0) === '#') {
+      var h = col.slice(1);
+      if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+      if (h.length >= 6) { var n = parseInt(h.slice(0, 6), 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    }
+    var mm = col.match(/rgba?\(([^)]+)\)/);
+    if (mm) { var pp = mm[1].split(','); return 'rgba(' + pp[0].trim() + ',' + pp[1].trim() + ',' + pp[2].trim() + ',' + a + ')'; }
+    return col;
+  }
+  function bcColors() {
+    var card = $('#heatmapCard') || document.documentElement;
+    var cs = getComputedStyle(card);
+    var css = function (n, fb) { var x = cs.getPropertyValue(n).trim(); return x || fb; };
+    var dark = document.documentElement.dataset.theme === 'dark';
+    return {
+      dark: dark,
+      bg: css('--surface', '#FFFFFF'), bg2: css('--surface-2', '#F4EFE5'),
+      ink: css('--ink', '#2B2622'), ink2: css('--ink-2', '#514A3F'), muted: css('--muted', '#857C6E'), faint: css('--faint', '#A99F8F'),
+      line: css('--line', 'rgba(80,62,40,.10)'), line2: css('--line-2', 'rgba(80,62,40,.20)'),
+      accent: css('--accent', '#C24E28'), accent2: dark ? '#C24E28' : '#8E3A1F', accentOn: css('--accent-on', '#FFFFFF'),
+      ok: css('--ok', '#1F8F5B'), warn: css('--warn', '#B26E12'), bad: css('--bad', '#C8433A'),
+      hot: css('--hm-hot', '#C24E28'),
+      lv: [css('--hm-1', '#E9EEF3'), css('--hm-2', '#D2DDE7'), css('--hm-3', '#B2C6D6'), css('--hm-4', '#88A5BC'), css('--hm-5', '#152A42')],
+      lvi: [css('--hm-1i', '#3B4A57'), css('--hm-2i', '#2C3E4F'), css('--hm-3i', '#1E3143'), css('--hm-4i', '#11212F'), css('--hm-5i', '#F2F7FB')],
+      dept: {
+        strategy: css('--c-strategy', '#4E63D8'), research: css('--c-research', '#1E8E5E'), marketing: css('--c-marketing', '#D55B33'),
+        finance: css('--c-finance', '#C48814'), lounge: css('--c-lounge', '#7355CE'), meeting: css('--c-meeting', '#4C6079'),
+        atrium: css('--c-atrium', '#3B7A9E'), ceo: css('--c-ceo', '#A9781E')
+      }
+    };
+  }
+  function bcWrap(g, text, maxW) {
+    var words = String(text).split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], test = cur ? cur + ' ' + w : w;
+      if (!cur) {
+        if (g.measureText(w).width > maxW) {
+          var chunk = '';
+          for (var k = 0; k < w.length; k++) {
+            if (chunk && g.measureText(chunk + w.charAt(k)).width > maxW) { lines.push(chunk); chunk = w.charAt(k); }
+            else chunk += w.charAt(k);
+          }
+          cur = chunk;
+        } else cur = w;
+      } else if (g.measureText(test).width <= maxW) cur = test;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+  /* tabular-nums — Canvas 2D는 font-feature-settings를 못 쓰므로 모든 숫자 글자를 같은 폭 셀에 그린다 */
+  function bcCell(g, weight, size) {
+    g.font = bcF(weight, size);
+    var mx = 0;
+    for (var d = 0; d < 10; d++) mx = Math.max(mx, g.measureText(String(d)).width);
+    return mx;
+  }
+  function bcTabW(g, str, cell) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      w += (ch >= '0' && ch <= '9') ? cell : g.measureText(ch).width;
+    }
+    return w;
+  }
+  function bcTab(g, str, x, y, align, cell) {
+    var w = bcTabW(g, str, cell);
+    var cx = align === 'right' ? x - w : (align === 'center' ? x - w / 2 : x);
+    var prev = g.textAlign;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (ch >= '0' && ch <= '9') { g.textAlign = 'center'; g.fillText(ch, cx + cell / 2, y); cx += cell; }
+      else { g.textAlign = 'left'; g.fillText(ch, cx, y); cx += g.measureText(ch).width; }
+    }
+    g.textAlign = prev;
+  }
+  function bcOrbit(g, cx, cy, rx, color) {
+    g.save(); g.translate(cx, cy); g.rotate(-0.42);
+    g.beginPath(); g.ellipse(0, 0, rx, rx * 0.44, 0, 0, Math.PI * 2);
+    g.strokeStyle = color; g.lineWidth = 1.6; g.stroke(); g.restore();
+    g.beginPath(); g.arc(cx + rx * 0.78, cy - rx * 0.42, rx * 0.22, 0, Math.PI * 2); g.fillStyle = color; g.fill();
+  }
+
+  function bcModel() {
+    var now = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    var at = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate()) + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+    var fileDate = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
+    var kpis = kpiState.map(function (k) {
+      return { id: k.id, label: k.label, val: kpiValText(k), unit: k.unit, dir: k.dir,
+        delta: (k.dir === 'up' ? '▲ ' : '▼ ') + k.delta, spark: k.spark.slice() };
+    });
+    var v = HM_VIEWS[HM.mode];
+    var sorted = V.HEATMAP.slice().sort(function (a, b) { return v.rank(b) - v.rank(a); });
+    var top3 = sorted.slice(0, 3), low3 = sorted.slice(-3).reverse();
+    var rise = V.HEATMAP[0];
+    V.HEATMAP.forEach(function (d) { if (v.delta(d) > v.delta(rise)) rise = d; });
+    var cn = counts();
+    var pending = V.PROPOSALS.filter(function (p) { return state.decisions[p.id].status === 'pending'; });
+    var approved = V.PROPOSALS.filter(function (p) { return state.decisions[p.id].status === 'approved'; });
+    var held = V.PROPOSALS.filter(function (p) { return state.decisions[p.id].status === 'held'; });
+
+    /* 오늘의 3줄 경영 브리핑 — 현재 KPI · 히트맵 모드 · 결재 상태에서 자동 계산 */
+    var downK = kpis.filter(function (k) { return k.dir === 'down'; });
+    var upN = kpis.filter(function (k) { return k.dir === 'up'; }).length;
+    var kvTxt = kpis.map(function (k) { return k.label + ' ' + k.val + k.unit + '(' + k.delta.replace(' ', '') + ')'; }).join(' · ');
+    var l1 = kvTxt + ' — ' + (downK.length
+      ? ('4개 중 ' + upN + '개 상승, ' + downK.map(function (k) { return k.label; }).join('·') + ' 하락이 다음 주 관리 포인트입니다.')
+      : '4개 지표 모두 전주 대비 개선됐습니다.');
+
+    var topTxt = top3.map(function (d) { return d.name + ' ' + v.val(d) + (v.unit || ''); }).join(' · ');
+    var lowTxt = low3.map(function (d) { return d.name + ' ' + v.val(d) + (v.unit || ''); }).join(' · ');
+    var l2 = '서울 25구 ' + v.label + ' 기준 상위 3구는 ' + topTxt + ', 주의 구역은 ' + lowTxt + '. 상승 1위는 ' + rise.name + ' (' + v.rise(rise) + ') — ' + rise.insight + '.';
+
+    var l3;
+    if (pending.length) {
+      var riskW = { '낮음': 1, '중간': 2, '높음': 3 };
+      var p0 = pending[0];
+      var best = p0.options.slice().sort(function (a, b) { return (riskW[a.risk] || 2) - (riskW[b.risk] || 2); })[0];
+      l3 = '결재 대기 ' + pending.length + '건 — ' + pending.map(function (p) { return p.title; }).join(' · ') + '. ' +
+        (approved.length ? '승인 ' + approved.length + '건 완료. ' : '') +
+        '가장 리스크가 낮은 ‘' + best.title + '’(' + p0.tag + ' ' + best.key + '안 · ' + best.cost + ' · 리스크 ' + best.risk + ')부터 승인해 검증 후 확장하는 순서를 추천합니다.';
+    } else if (approved.length) {
+      var appTxt = approved.map(function (p) {
+        var d = state.decisions[p.id];
+        var o = p.options.filter(function (x) { return x.key === d.choice; })[0];
+        return p.title + ' ' + o.key + '안 ‘' + o.title + '’';
+      }).join(' · ');
+      l3 = '결재 ' + V.PROPOSALS.length + '건 모두 처리 완료 — 승인 ' + approved.length + '건(' + appTxt + ')' +
+        (held.length ? ' · 보류 ' + held.length + '건' : '') + '. 승인된 안건부터 부서가 바로 착수합니다.';
+    } else {
+      l3 = '결재 ' + V.PROPOSALS.length + '건 모두 보류 상태입니다. 다음 회의에서 안건을 다시 논의합니다.';
+    }
+
+    return {
+      at: at, fileDate: fileDate, kpis: kpis, mode: HM.mode, view: v, top3: top3, low3: low3, rise: rise, counts: cn,
+      lines: [
+        { no: '01', label: '지표 · KPI', text: l1 },
+        { no: '02', label: '상권 · 히트맵', text: l2 },
+        { no: '03', label: '실행 · 결재', text: l3 }
+      ]
+    };
+  }
+
+  function bcBuildCanvas(m) {
+    var C = bcColors();
+    var W = 720, P = 32, S = 2, maxW = W - P * 2;
+    var v = m.view;
+    var canvas = document.createElement('canvas');
+    var g = canvas.getContext('2d');
+
+    /* ── 1) 측정 패스 ── */
+    var rowX = P + 34, rowW = maxW - 34;
+    g.font = bcF(600, 12.5);
+    var lineLay = m.lines.map(function (ln) {
+      var wl = bcWrap(g, ln.text, rowW), lh = 18.5;
+      return { ln: ln, lines: wl, lh: lh, h: 30 + (wl.length - 1) * lh + 16 };
+    });
+
+    var s1Top = 144;
+    var kpiTop = s1Top + 26, kpiH = 96;
+    var kpiBottom = kpiTop + kpiH;
+    var s2Top = kpiBottom + 24;
+    var memTop = s2Top + 26, memH = 58, memGap = 7;
+    var memBottom = memTop + memH * 3 + memGap * 2;
+    var repLabelBase = memBottom + 24;
+    var repTop = memBottom + 32, repRowH = 23;
+    var repBottom = repTop + repRowH * V.BRIEF.reports.length;
+    var s3Top = repBottom + 22;
+    var hmTop = s3Top + 26;
+    var hmTW = 42, hmTH = 30, hmGap = 4;
+    var hmGridW = hmTW * 6 + hmGap * 5;
+    var hmGridH = hmTH * 6 + hmGap * 5;
+    var hmBottom = hmTop + hmGridH;
+    var s4Top = hmBottom + 24;
+    var brTop = s4Top + 26;
+    var brBottom = brTop + lineLay.reduce(function (a, r) { return a + r.h; }, 0);
+    var footTop = brBottom + 14;
+    var H = footTop + 60;
+
+    /* ── 2) 최종 캔버스 ── */
+    canvas.width = W * S; canvas.height = H * S;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.scale(S, S);
+    g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+
+    /* top accent bar */
+    var grad = g.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, C.accent); grad.addColorStop(0.55, C.accent); grad.addColorStop(1, C.accent2);
+    g.fillStyle = grad; g.fillRect(0, 0, W, 6);
+
+    /* ── header ── */
+    g.textBaseline = 'middle'; g.textAlign = 'left';
+    var pillH = 30, pillY = 24;
+    g.font = bcF(800, 13);
+    var brandTxt = '로켓 오피스';
+    var btw = g.measureText(brandTxt).width;
+    var bW = 30 + btw + 14;
+    hmRR(g, P, pillY, bW, pillH, 9);
+    g.fillStyle = C.dark ? '#F0EAE0' : '#10141B'; g.fill();
+    bcOrbit(g, P + 15, pillY + pillH / 2, 6.5, C.accent);
+    g.fillStyle = C.dark ? '#1B140D' : '#F4F8FD'; g.font = bcF(800, 13); g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(brandTxt, P + 29, pillY + pillH / 2 + 0.5);
+
+    /* right period pill */
+    g.font = bcF(700, 11);
+    var perTxt = V.BRIEF.period;
+    var perW = Math.ceil(g.measureText(perTxt).width) + 24;
+    var perX = W - P - perW;
+    hmRR(g, perX, pillY + 2, perW, pillH - 4, 999); g.fillStyle = C.bg2; g.fill();
+    hmRR(g, perX, pillY + 2, perW, pillH - 4, 999); g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+    g.fillStyle = C.ink2; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(perTxt, perX + perW / 2, pillY + pillH / 2 + 0.5);
+
+    /* title + subtitle */
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.ink; g.font = bcF(800, 26);
+    g.fillText('노바 리서치 오피스 — 오늘의 경영 브리핑', P, 92);
+    g.fillStyle = C.muted;
+    var subTxt = '핵심 KPI · 9인 스쿼드 리서치 · 서울 25구 상권 히트맵 · 오늘의 3줄 경영 브리핑 — 체험 데모용 샘플 데이터';
+    hmFitFont(g, subTxt, maxW, 600, 11.5, 9.5);
+    g.fillText(subTxt, P, 114);
+    g.strokeStyle = C.line2; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(P, 128.5); g.lineTo(W - P, 128.5); g.stroke();
+
+    function head(num, title, right, y) {
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.accent; g.font = bcF(800, 11.5);
+      g.fillText(num, P, y + 13);
+      g.fillStyle = C.ink; g.font = bcF(800, 15.5);
+      g.fillText(title, P + 25, y + 13.5);
+      g.fillStyle = C.muted; g.font = bcF(600, 10.5); g.textAlign = 'right';
+      g.fillText(right, W - P, y + 13);
+      g.textAlign = 'left';
+    }
+
+    /* ── 01 핵심 지표 ── */
+    head('01', '핵심 지표', '실시간 샘플 KPI · 전주 대비', s1Top);
+    var kw = (maxW - 8 * 3) / 4;
+    m.kpis.forEach(function (k, i) {
+      var x = P + i * (kw + 8), y = kpiTop;
+      hmRR(g, x, y, kw, kpiH, 14); g.fillStyle = C.bg2; g.fill();
+      hmRR(g, x, y, kw, kpiH, 14); g.strokeStyle = C.line; g.lineWidth = 1; g.stroke();
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.muted; g.font = bcF(700, 11);
+      g.fillText(k.label, x + 12, y + 22);
+      /* delta pill */
+      g.font = bcF(800, 9.5);
+      var dtw = g.measureText(k.delta).width;
+      var pw = Math.ceil(dtw) + 12, ph = 17;
+      var px = x + kw - 10 - pw, py = y + 9;
+      hmRR(g, px, py, pw, ph, ph / 2); g.fillStyle = bcAlpha(k.dir === 'up' ? C.ok : C.bad, 0.14); g.fill();
+      g.fillStyle = k.dir === 'up' ? C.ok : C.bad; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(k.delta, px + pw / 2, py + ph / 2 + 0.5);
+      /* value + unit (tabular) */
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.font = bcF(800, 22); var cell = bcCell(g, 800, 22);
+      var vw = bcTabW(g, k.val, cell);
+      g.fillStyle = C.ink;
+      bcTab(g, k.val, x + 12, y + 57, 'left', cell);
+      g.font = bcF(700, 11); g.fillStyle = C.muted;
+      g.fillText(k.unit, x + 12 + vw + 4, y + 57);
+      /* sparkline */
+      var sx0 = x + 12, sx1 = x + kw - 12, sy0 = y + 67, sy1 = y + 86;
+      var mn = Math.min.apply(null, k.spark), mx = Math.max.apply(null, k.spark);
+      g.beginPath();
+      k.spark.forEach(function (sv, si) {
+        var qx = sx0 + si / (k.spark.length - 1) * (sx1 - sx0);
+        var qy = sy1 - (sv - mn) / ((mx - mn) || 1) * (sy1 - sy0);
+        if (si) g.lineTo(qx, qy); else g.moveTo(qx, qy);
+      });
+      g.strokeStyle = k.dir === 'up' ? C.ok : C.bad; g.lineWidth = 1.7; g.lineJoin = 'round'; g.lineCap = 'round';
+      g.save(); g.globalAlpha = 0.88; g.stroke(); g.restore();
+      var ex = sx1, ey = sy1 - (k.spark[k.spark.length - 1] - mn) / ((mx - mn) || 1) * (sy1 - sy0);
+      g.beginPath(); g.arc(ex, ey, 2.3, 0, Math.PI * 2); g.fillStyle = k.dir === 'up' ? C.ok : C.bad; g.fill();
+    });
+
+    /* ── 02 9인 스쿼드 · 리서치 요약 ── */
+    head('02', '9인 스쿼드 · 리서치 요약', '가상 팀원 9명 · 5개 부서', s2Top);
+    var mw = (maxW - 8 * 2) / 3;
+    V.MEMBERS.forEach(function (mem, i) {
+      var col = i % 3, row = Math.floor(i / 3);
+      var x = P + col * (mw + 8), y = memTop + row * (memH + memGap);
+      var dc = C.dept[mem.dept] || C.accent;
+      hmRR(g, x, y, mw, memH, 12); g.fillStyle = C.bg2; g.fill();
+      hmRR(g, x, y, mw, memH, 12); g.strokeStyle = C.line; g.lineWidth = 1; g.stroke();
+      /* monogram */
+      g.beginPath(); g.arc(x + 24, y + memH / 2, 14, 0, Math.PI * 2);
+      g.fillStyle = bcAlpha(dc, 0.16); g.fill();
+      g.strokeStyle = bcAlpha(dc, 0.42); g.lineWidth = 1.2; g.stroke();
+      g.fillStyle = dc; g.font = bcF(800, 12); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(mem.name.charAt(0), x + 24, y + memH / 2 + 0.5);
+      /* name · role */
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.ink; g.font = bcF(800, 13);
+      g.fillText(mem.name, x + 45, y + 19);
+      g.fillStyle = C.muted; g.font = bcF(600, 9.8);
+      g.fillText(mem.role, x + 45, y + 32);
+      /* progress bar */
+      var bx = x + 45, bw = mw - 45 - 12 - 30, by = y + 40, bh = 4;
+      hmRR(g, bx, by, bw, bh, 2); g.fillStyle = bcAlpha(C.ink, 0.10); g.fill();
+      hmRR(g, bx, by, Math.max(4, bw * (mem.progress / 100)), bh, 2); g.fillStyle = dc; g.fill();
+      g.fillStyle = dc; var pcell = bcCell(g, 800, 9.5);
+      bcTab(g, mem.progress + '%', x + mw - 12, y + 46, 'right', pcell);
+    });
+
+    /* 부서별 한 줄 보고 */
+    g.fillStyle = C.accent; hmRR(g, P, repLabelBase - 10, 3.5, 11, 1.75); g.fill();
+    g.fillStyle = C.ink; g.font = bcF(800, 11); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText('부서별 한 줄 보고', P + 10, repLabelBase);
+    V.BRIEF.reports.forEach(function (r, i) {
+      var y = repTop + i * repRowH;
+      var dc = C.dept[r.dept] || C.accent;
+      if (i) { g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(P, y + 0.5); g.lineTo(W - P, y + 0.5); g.stroke(); }
+      g.fillStyle = dc; g.font = bcF(800, 10.5); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillText(V.DEPTS[r.dept].name, P + 2, y + 15);
+      g.fillStyle = C.ink2; hmFitFont(g, r.text, maxW - 58, 600, 11, 8.5);
+      g.fillText(r.text, P + 56, y + 15);
+    });
+
+    /* ── 03 서울 25구 상권 히트맵 요약 ── */
+    head('03', '서울 25구 상권 히트맵 요약', v.pill + ' 기준 · 샘플', s3Top);
+    V.HEATMAP.forEach(function (d) {
+      var lv = v.level(d);
+      var x = P + (d.col - 1) * (hmTW + hmGap), y = hmTop + (d.row - 1) * (hmTH + hmGap);
+      hmRR(g, x, y, hmTW, hmTH, 6); g.fillStyle = C.lv[lv - 1]; g.fill();
+      if (HM.sel === d.id) {
+        hmRR(g, x - 1.5, y - 1.5, hmTW + 3, hmTH + 3, 7.5); g.strokeStyle = C.accent; g.lineWidth = 2.5; g.stroke();
+      }
+      var ink = C.lvi[lv - 1], cx = x + hmTW / 2;
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = ink;
+      g.font = bcF(800, 9);
+      g.fillText(d.name, cx, y + 11.5);
+      g.font = bcF(800, 10); var vcell = bcCell(g, 800, 10);
+      bcTab(g, v.val(d) + (v.unit || ''), cx, y + 23.5, 'center', vcell);
+    });
+    var rx = P + hmGridW + 18;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.hot; g.font = bcF(800, 11);
+    g.fillText('상위 구역 TOP 3', rx, hmTop + 10);
+    var riseTxt = '상승 1위 · ' + m.rise.name + ' ' + v.rise(m.rise);
+    g.font = bcF(800, 9.5);
+    var rtw = Math.ceil(g.measureText(riseTxt).width) + 16;
+    var rpx = W - P - rtw;
+    hmRR(g, rpx, hmTop - 4, rtw, 18, 9); g.fillStyle = bcAlpha(C.accent, 0.12); g.fill();
+    g.fillStyle = C.hot; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(riseTxt, rpx + rtw / 2, hmTop + 5.5);
+
+    function listRow(d, idx, kind) {
+      var y = kind === 'top' ? (hmTop + 22 + idx * 25) : (hmTop + 124 + idx * 25);
+      var cy = y + 12;
+      g.beginPath(); g.arc(rx + 9, cy, 8.5, 0, Math.PI * 2);
+      g.fillStyle = kind === 'top' ? C.accent : bcAlpha(C.warn, 0.18); g.fill();
+      g.fillStyle = kind === 'top' ? C.accentOn : C.warn; g.font = bcF(800, 9); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(idx + 1), rx + 9, cy + 0.5);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.ink; g.font = bcF(800, 12.5);
+      g.fillText(d.name, rx + 24, cy + 4.5);
+      var dtx = v.deltaText(d);
+      g.font = bcF(600, 9.5); g.fillStyle = C.muted; g.textAlign = 'right';
+      g.fillText(dtx, W - P, cy + 4);
+      var dw = g.measureText(dtx).width;
+      var cell = bcCell(g, 800, 11.5);
+      g.fillStyle = kind === 'top' ? C.hot : C.ink2;
+      bcTab(g, v.val(d) + (v.unit || ''), W - P - dw - 8, cy + 4, 'right', cell);
+    }
+    m.top3.forEach(function (d, i) { listRow(d, i, 'top'); });
+    g.strokeStyle = C.line2; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(rx, hmTop + 101.5); g.lineTo(W - P, hmTop + 101.5); g.stroke();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.ink2; g.font = bcF(800, 11);
+    g.fillText('주의 구역', rx, hmTop + 116);
+    m.low3.forEach(function (d, i) { listRow(d, i, 'low'); });
+
+    /* ── 04 오늘의 3줄 경영 브리핑 ── */
+    head('04', '오늘의 3줄 경영 브리핑', '현재 오피스 상태 자동 계산', s4Top);
+    var ry = brTop;
+    lineLay.forEach(function (r, i) {
+      var act = i === 2;
+      hmRR(g, P, ry, 24, 24, 8); g.fillStyle = act ? C.ink : C.accent; g.fill();
+      g.fillStyle = act ? C.bg : C.accentOn; g.font = bcF(800, 10.5); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(r.ln.no, P + 12, ry + 12.5);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.hot; g.font = bcF(800, 11); g.fillText(r.ln.label, rowX, ry + 11);
+      g.fillStyle = C.ink; g.font = bcF(600, 12.5);
+      r.lines.forEach(function (t, li) { g.fillText(t, rowX, ry + 30 + li * r.lh); });
+      ry += r.h;
+    });
+
+    /* ── footer ── */
+    g.strokeStyle = C.line2; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(P, footTop + 0.5); g.lineTo(W - P, footTop + 0.5); g.stroke();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    var noteTxt = '※ 모든 인물·수치는 체험 데모용 가상 샘플 데이터입니다. 실제 상권 통계·실존 인물과 무관합니다.';
+    hmFitFont(g, noteTxt, maxW - 190, 700, 10, 8);
+    g.fillStyle = C.muted; g.fillText(noteTxt, P, footTop + 22);
+    g.font = bcF(600, 10); g.fillStyle = C.faint;
+    g.fillText('생성 일시 · ' + m.at, P, footTop + 40);
+    var wm = 'Made by 로켓 오피스';
+    g.font = bcF(800, 13); g.fillStyle = C.ink2; g.textAlign = 'right';
+    g.fillText(wm, W - P, footTop + 28);
+    var ww = g.measureText(wm).width;
+    bcOrbit(g, W - P - ww - 16, footTop + 23, 8, C.accent);
+    g.textAlign = 'left';
+
+    window.__VO_LAST_BRIEF = {
+      w: canvas.width, h: canvas.height, at: m.at, mode: m.mode, view: v.label,
+      lines: m.lines.map(function (l) { return l.text; }),
+      top3: m.top3.map(function (d) { return d.name; }), low3: m.low3.map(function (d) { return d.name; }),
+      rise: m.rise.name, kpis: m.kpis.map(function (k) { return k.label + ' ' + k.val + k.unit + ' ' + k.delta; }),
+      counts: m.counts
+    };
+    return canvas;
+  }
+
+  /* ---------------- briefing card: generate + preview modal ---------------- */
+  function bcOpenModal(canvas, name, m, fontOk) {
+    var bm = $('#briefModal'); if (!bm) return;
+    BC.prevFocus = document.activeElement;
+    var img = $('#briefImg');
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (blob) img.src = URL.createObjectURL(blob); else img.src = canvas.toDataURL('image/png');
+        }, 'image/png');
+      } else img.src = canvas.toDataURL('image/png');
+    } catch (e) { img.src = canvas.toDataURL('image/png'); }
+    img.alt = '오늘의 경영 브리핑 카드 미리보기 — ' + m.at + ' 생성 · ' + m.view.label + ' 기준 · 샘플 데이터';
+    $('#briefMeta').innerHTML =
+      '<span class="bm-file">' + name + '</span>' +
+      '<span class="bm-dim">' + canvas.width + ' × ' + canvas.height + ' px · 2× HiDPI</span>' +
+      '<span class="bm-pill">' + m.view.label + ' 기준</span>' +
+      '<span class="bm-pill">생성 ' + m.at + '</span>';
+    bm.hidden = false;
+    var cb = $('#briefClose'); if (cb) cb.focus();
+    BC.canvas = canvas; BC.name = name; BC.meta = m; BC.fontOk = fontOk;
+    window.__VO_LAST_BRIEF = Object.assign(window.__VO_LAST_BRIEF || {}, {
+      name: name, fontOk: fontOk, at: m.at, w: canvas.width, h: canvas.height
+    });
+  }
+  function bcCloseModal() {
+    var bm = $('#briefModal'); if (!bm || bm.hidden) return;
+    bm.hidden = true;
+    var img = $('#briefImg');
+    if (img) {
+      if (img.src && img.src.indexOf('blob:') === 0) { try { URL.revokeObjectURL(img.src); } catch (e) {} }
+      img.removeAttribute('src');
+    }
+    if (BC.prevFocus && BC.prevFocus.focus) { try { BC.prevFocus.focus(); } catch (e) {} }
+    BC.prevFocus = null;
+  }
+  function bcSaveBlob(canvas, name) {
+    var save = function (url, revoke) {
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); if (revoke) URL.revokeObjectURL(url); }, 1500);
+    };
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (blob) save(URL.createObjectURL(blob), true);
+        else save(canvas.toDataURL('image/png'), false);
+      }, 'image/png');
+    } else save(canvas.toDataURL('image/png'), false);
+  }
+  function bcGenerate() {
+    hmEnsureFonts(function (ok) {
+      try {
+        var m = bcModel();
+        var canvas = bcBuildCanvas(m);
+        var name = 'rocket-office-briefing-card-' + m.fileDate + '.png';
+        bcOpenModal(canvas, name, m, ok);
+      } catch (e) { toast('브리핑 카드 생성에 실패했어요'); }
+    });
+  }
+  function bcDownload() {
+    if (!BC.canvas) return;
+    bcSaveBlob(BC.canvas, BC.name);
+    toast('브리핑 카드를 PNG로 저장했어요 · ' + BC.name);
   }
 
   /* ================= THEME / SEASON / CONTROLS ================= */
@@ -4575,6 +5160,19 @@ var VO = window.VO || {};
   var hmSaveBtn = $('#hmSaveBtn');
   if (hmSaveBtn) hmSaveBtn.addEventListener('click', function (e) { e.stopPropagation(); hmDownload(); });
 
+  /* briefing card interactions */
+  var briefCardBtn = $('#briefCardBtn');
+  if (briefCardBtn) briefCardBtn.addEventListener('click', bcGenerate);
+  var briefChromeBtn = $('#briefChromeBtn');
+  if (briefChromeBtn) briefChromeBtn.addEventListener('click', bcGenerate);
+  var briefModal = $('#briefModal');
+  if (briefModal) {
+    briefModal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-bc-close]') || e.target.id === 'briefClose' || e.target.id === 'briefClose2') { bcCloseModal(); return; }
+      if (e.target.id === 'briefDownload') { bcDownload(); return; }
+    });
+  }
+
   /* modal */
   modal.addEventListener('click', function (e) {
     if (e.target.closest('[data-close]') || e.target.id === 'modalClose') { closeModal(); return; }
@@ -4585,7 +5183,9 @@ var VO = window.VO || {};
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!modal.hidden) closeModal();
+      var bmEl = $('#briefModal');
+      if (bmEl && !bmEl.hidden) bcCloseModal();
+      else if (!modal.hidden) closeModal();
       else if (panel.classList.contains('open')) closeSheet();
     }
   });
